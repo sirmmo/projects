@@ -33,7 +33,7 @@ Three tabs of one published sheet, joined **in the browser** on the service name
 | Tab | Rows | Key columns |
 | --- | --- | --- |
 | `gid=0` — deployed domains | one per deployed domain | `e` (display name), `dominio`, `ecosystem`, `servizio`, `BE hosting`, `FE hosting`, `others`, `status`, `forward to`, `attention`, `featured`, `description` |
-| `gid=554397184` — services catalog | one per service | `Servizio`, `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria` |
+| `gid=554397184` — services catalog | one per service | `Servizio`, `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria`, `famiglia` |
 | `gid=1984372056` — maps | one per map | `Project` (a **list**), `Name`, `url`, `franchise` |
 
 Things that will bite you:
@@ -63,6 +63,14 @@ Things that will bite you:
   `enrich()` gives a deployed row the most user-facing kind of its services
   (`bestKind()`). In the graph the category lives on `n.cat`, because `n.kind`
   is already the node type (`svc` / `eco` / `map`).
+- `famiglia` groups ecosystems into families. `FAMILY_ORDER` / `FAMILY_HUE` in
+  `sheet.js` fix their order and colour; a new family the sheet invents still
+  works (sorted after them, hue hashed from the name). A row the catalog does
+  not describe takes the family of its ecosystem (`ecoFamilies()`, a vote over
+  the catalog). In the graph it is `n.fam`; hubs take their members' majority.
+- A `uses` edge keeps `kind: "uses"` (springs, degree, panels) and gets
+  `rel` = `built` / `runs` / `integ` from the target's kind; `edgeKey()` is what
+  filters, chips and the legend key on.
 - Maps are the named things a service hosts — OFM's worlds, say. They join on
   `Project` → service name, so they belong to the *service*, and every domain
   running that service shows them. `Project` is a **comma-separated list**: a
@@ -119,6 +127,12 @@ each row of the maps tab becomes a leaf off the service(s) hosting it. Three
 node kinds — `svc`, `eco`, `inst` — and five edge kinds: `uses`, `eco`, `fwd`,
 `repo`, `hosts`.
 
+- Two layouts (`state.layout`): **layers** (default) is computed, not
+  simulated — `computeLayers()` gives every visible service a target cell
+  (band = kind, column = family, rows chosen to match the window's aspect) and
+  `settle()` eases nodes there; hubs and maps are hidden in it. **network** is
+  the simulation below, with an extra pull towards a per-family anchor
+  (`FAM_ANCHOR`) and a convex hull drawn per family.
 - Layout is a plain O(n²) spring/charge simulation (~90 nodes, so no quadtree).
   `alpha` cools per tick; `reheat()` restarts the rAF loop.
 - Initial positions come from a **seeded PRNG** (`mulberry32`) — the same graph

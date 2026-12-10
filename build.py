@@ -95,6 +95,7 @@ def clean_services(rows):
             "repo": g("Repo"),
             "description": g("Descrizione"),
             "kind": g("categoria") or g("category") or g("kind"),
+            "family": g("famiglia") or g("family"),
         })
     return out
 

@@ -20,6 +20,12 @@ Libraries, deep-linkable as `?kind=product|tool|library`) and lays the page out
 as one band per kind; every card carries its kind badge and a coloured left edge.
 A service with the column left blank gets a kind guessed from its `type`.
 
+Ecosystems are grouped into **families** (the catalog's `famiglia` column): Maps &
+History, Fantasy Worlds & RPG, Games, Knowledge & AI, Apps & SaaS, Dev &
+Infrastructure, Clients. Inside each kind's band the list is grouped by family,
+each card names its ecosystem, and the filter row offers families; picking one
+opens a second row with that family's ecosystems.
+
 **Featured** projects (`featured = yes`) are showcased in a gold rail at the top
 of the landing view, carry a ★ marker on their card, and have their own filter.
 
@@ -38,16 +44,22 @@ Search (`/`), filter by ecosystem, filter by service type, or filter to *needs a
 
 ## Graph view
 
-`graph.html` is a second view of the same data — the ecosystems as a force-directed
-graph instead of a list. Nodes are **services** (from the catalog tab), sized by how
+`graph.html` is a second view of the same data. It opens in a **layered** layout —
+products on top, tools in the middle, libraries at the bottom, one column per
+family — so every dependency is an edge falling from a layer to the one below
+(Glassbox, say, visibly carrying a dozen games). **Layout** switches to the free
+force-directed **network**, where each family is a tinted region
+(`?layout=network` opens it directly). Nodes are **services** (from the catalog tab), sized by how
 connected they are, shaped by kind (circle / square / hexagon) and coloured by
 kind or — with the **Colour** button — by ecosystem. The **Kind** chips show or hide
 products, tools and libraries (shift-click shows one alone; `?kind=` works here too).
+A dependency (the catalog's `uses`) is drawn by what it points at — **built on** a
+library, **runs on** a tool, **integrates** a product — and each has its own toggle.
 Edges are:
 
 | Edge | Meaning |
 | --- | --- |
-| **uses** | the catalog's `uses` column — service depends on service |
+| **built on** / **runs on** / **integrates** | the catalog's `uses` column, typed by the kind of service it points at |
 | **ecosystem** | a service belongs to an ecosystem hub |
 | **forwards** | a deployed domain's `forward to` target |
 | **shared repo** | two services built from the same repository |
@@ -70,7 +82,7 @@ Three tabs of the published Google Sheet feed the page:
 | Tab | What it provides |
 | --- | --- |
 | [`gid=0`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=0&single=true&output=csv) | deployed domains (`status = deployed`), name, hosting, ecosystem, description |
-| [`gid=554397184`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=554397184&single=true&output=csv) | services catalog — `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria` |
+| [`gid=554397184`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=554397184&single=true&output=csv) | services catalog — `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria`, `famiglia` |
 | [`gid=1984372056`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=1984372056&single=true&output=csv) | maps a service hosts — `Project`, `Name`, `url`, `franchise` |
 
 The page joins them in the browser on the service name (case/punctuation

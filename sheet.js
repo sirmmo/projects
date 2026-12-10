@@ -66,6 +66,36 @@ const KIND_SVG = {
 };
 const kindBadge = k => `<span class="kbadge k-${k}" title="${KIND_LABEL[k]}: ${KIND_BLURB[k]}">${KIND_SVG[k]}${KIND_LABEL[k]}</span>`;
 
+/* ---- families ----
+   Ecosystems are grouped into a handful of families (the catalog's `famiglia`
+   column). The order below is the order they are laid out in; a family the
+   sheet invents later goes after them, alphabetically. Each has a fixed hue. */
+const FAMILY_ORDER = ["Maps & History", "Fantasy Worlds & RPG", "Games", "Knowledge & AI",
+  "Apps & SaaS", "Dev & Infrastructure", "Clients"];
+const FAMILY_HUE = { "Maps & History": 32, "Fantasy Worlds & RPG": 300, "Games": 352,
+  "Knowledge & AI": 188, "Apps & SaaS": 142, "Dev & Infrastructure": 222, "Clients": 54 };
+const OTHER_FAMILY = "Other";
+const famRank = f => { const i = FAMILY_ORDER.indexOf(f); return i < 0 ? (f === OTHER_FAMILY ? 99 : 50) : i; };
+const famSort = (a, b) => famRank(a) - famRank(b) || a.toLowerCase().localeCompare(b.toLowerCase());
+const famHue = f => FAMILY_HUE[f] != null ? FAMILY_HUE[f]
+  : f === OTHER_FAMILY ? null : [...f].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7);
+const famColor = (f, l = 68, a = 1) => { const h = famHue(f); return h == null ? `rgba(150,160,185,${a})` : `hsla(${h},62%,${l}%,${a})`; };
+/* The family an ecosystem belongs to, read off the catalog: the family most of
+   its services are filed under. Used for rows the catalog does not describe. */
+function ecoFamilies(services) {
+  const votes = {};
+  (services || []).forEach(s => {
+    if (!s.family) return;
+    splitList(s.ecosystem).forEach(e => {
+      const v = votes[norm(e)] = votes[norm(e)] || {};
+      v[s.family] = (v[s.family] || 0) + 1;
+    });
+  });
+  const out = {};
+  Object.entries(votes).forEach(([e, v]) => { out[e] = Object.entries(v).sort((a, b) => b[1] - a[1])[0][0]; });
+  return out;
+}
+
 /* ---- join the deployed list with the services catalog ---- */
 function serviceIndex(services) {
   const idx = {};
@@ -105,10 +135,12 @@ function mapsFor(p, midx, svcs) {
 function enrich(projects, services, maps) {
   const idx = serviceIndex(services);
   const midx = mapIndex(maps);
+  const efam = ecoFamilies(services);
   return projects.map(p => {
     const svcs = servicesFor(p, idx);
     return Object.assign({}, p, {
       kind: bestKind(svcs.map(kindOf)),
+      family: svcs.map(s => s.family).find(Boolean) || efam[norm(p.ecosystem)] || OTHER_FAMILY,
       types: uniq(svcs.flatMap(s => splitList(s.type))),
       subtypes: uniq(svcs.flatMap(s => splitList(s.subtype))),
       repos: uniq(svcs.map(s => s.repo).filter(Boolean)),
@@ -182,8 +214,11 @@ function csvToServices(text) {
   // are accepted too, in case it is ever renamed.
   const kindIdx = ["categoria", "category", "kind"].reduce(
     (found, want) => found >= 0 ? found : head.findIndex(h => h.toLowerCase() === want), -1);
+  const famIdx = ["famiglia", "family"].reduce(
+    (found, want) => found >= 0 ? found : head.findIndex(h => h.toLowerCase() === want), -1);
   const c = { name: idx("Servizio"), type: idx("type"), sub: idx("subtype"), pkg: idx("package"),
-    eco: idx("ecosistema"), uses: idx("uses"), repo: idx("Repo"), desc: idx("Descrizione"), kind: kindIdx };
+    eco: idx("ecosistema"), uses: idx("uses"), repo: idx("Repo"), desc: idx("Descrizione"), kind: kindIdx,
+    fam: famIdx };
   const g = (r, k) => (k >= 0 && r[k] != null ? r[k].trim() : "");
   const out = [];
   for (let r = 1; r < rows.length; r++) {
@@ -191,7 +226,7 @@ function csvToServices(text) {
     if (!g(row, c.name)) continue;
     out.push({ name: g(row, c.name), type: g(row, c.type), subtype: g(row, c.sub), package: g(row, c.pkg),
       ecosystem: g(row, c.eco), uses: g(row, c.uses), repo: g(row, c.repo), description: g(row, c.desc),
-      kind: g(row, c.kind) });
+      kind: g(row, c.kind), family: g(row, c.fam) });
   }
   return out;
 }
