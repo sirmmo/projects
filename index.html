@@ -545,7 +545,7 @@ const PROJECTS = [
   },
   {
     "name": "",
-    "domain": "https://ingmmo.com/binario-xvi",
+    "domain": "https://ingmmo.com/binario-xvi/",
     "ecosystem": "Games",
     "service": "Binario XVI",
     "be": "",
@@ -597,7 +597,7 @@ const PROJECTS = [
   },
   {
     "name": "",
-    "domain": "https://ingmmo.com/dirigente-movimento",
+    "domain": "https://ingmmo.com/dirigente-movimento/",
     "ecosystem": "Games",
     "service": "Dirigente Movimento",
     "be": "",
@@ -1137,6 +1137,19 @@ const PROJECTS = [
     "fe": "",
     "others": "",
     "description": "The great board, sowing, dice and guessing games of human history from every continent - senet, go, mancala, a dreidel at Hanukkah - with their rules, their history and a live shared table on the JustPlay engine.",
+    "forward": "",
+    "attention": "ok",
+    "featured": ""
+  },
+  {
+    "name": "",
+    "domain": "harris.openhistortymaps.org",
+    "ecosystem": "OpenHistoryMap",
+    "service": "harris-mcp",
+    "be": "",
+    "fe": "",
+    "others": "",
+    "description": "",
     "forward": "",
     "attention": "ok",
     "featured": ""
@@ -1842,7 +1855,7 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/palermo_1282",
     "description": "Vespri 1282: a bilingual (IT/EN) Forged in the Dark one-shot set in Palermo in February-March 1282, run as a four-table convention event for 28-35 players with 32 faction playbooks, historical NPCs and a scoring system for the outcome. Written in XeLaTeX with RDF annotations against RPG-Schema and OpenHistoryMap, licensed CC BY-SA 4.0 and sold on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG",
+    "family": "Fantasy Worlds & RPG, Maps & History",
     "status": ""
   },
   {
@@ -1855,7 +1868,7 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/genova-1507",
     "description": "Genova 1507 - La Rivolta contro la Francia: a bilingual (IT/EN) Forged in the Dark one-shot for four tables and 16-20 players, in which the four great houses (Doria, Spinola, Fieschi, Grimaldi) decide the fate of Genoa under the French governor. LuaLaTeX manual with RPG-Schema annotations and OpenHistoryMap references, published on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG",
+    "family": "Fantasy Worlds & RPG, Maps & History",
     "status": ""
   },
   {
@@ -1868,7 +1881,7 @@ const SERVICES = [
     "repo": "",
     "description": "La Corona di Poseidonia: a multi-table one-shot set around 1600 in southern Italy (Salerno, Paestum, Cilento) with five simultaneous tables, where four factions play different systems (D&D 3.5, D&D 5e, Forged in the Dark and a custom narrative system) and a final table of renegade cultists plays against their combined results. LaTeX manual on the rpgtex D&D template; by Marco Montanari and Emanuele Bombardelli, published on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG",
+    "family": "Fantasy Worlds & RPG, Maps & History",
     "status": ""
   },
   {
@@ -5770,7 +5783,8 @@ function archItems() {
     be: "", fe: "", others: "", forward: "", description: s.description || "",
     types: splitList(s.type), subtypes: splitList(s.subtype), uses: splitList(s.uses),
     packages: [], repos: s.repo ? [s.repo] : [], maps: [], attention: "", featured: "",
-    kind: kindOf(s), family: s.family || OTHER_FAMILY, era: eraOf(s) }));
+    kind: kindOf(s), family: famsOf(s)[0] || OTHER_FAMILY,
+    families: famsOf(s).length ? famsOf(s) : [OTHER_FAMILY], era: eraOf(s) }));
   ARCH_CACHE = { src: SVCS, items };
   return items;
 }
@@ -5780,7 +5794,7 @@ const GRAPH_SVG = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" s
 function matches(p) {
   if (state.kind !== null && state.kind !== "archive" && p.kind !== state.kind) return false;
   if (state.featured && !isFeat(p)) return false;
-  if (state.fam !== null && p.family !== state.fam) return false;
+  if (state.fam !== null && !p.families.includes(state.fam)) return false;
   if (state.attn && p.attention.toLowerCase() !== "nok") return false;
   if (state.eco !== null && (p.ecosystem || "") !== state.eco) return false;
   if (state.type !== null && !p.types.some(t => t.toLowerCase() === state.type.toLowerCase())) return false;
@@ -5832,7 +5846,7 @@ function renderChips() {
   const SRC = ARCH() ? archItems() : DATA;
   // ----- family + featured + attention row -----
   const fCounts = {};
-  SRC.forEach(p => { fCounts[p.family] = (fCounts[p.family] || 0) + 1; });
+  SRC.forEach(p => p.families.forEach(f => { fCounts[f] = (fCounts[f] || 0) + 1; }));
   const fams = Object.keys(fCounts).sort(famSort);
   const nok = SRC.filter(p => p.attention.toLowerCase() === "nok").length;
   const feat = SRC.filter(isFeat).length;
@@ -5860,7 +5874,7 @@ function renderChips() {
   if (state.fam === null) { ecEl.innerHTML = ""; }
   else {
     const counts = {};
-    SRC.filter(p => p.family === state.fam).forEach(p => { const k = p.ecosystem || ""; counts[k] = (counts[k] || 0) + 1; });
+    SRC.filter(p => p.families.includes(state.fam)).forEach(p => { const k = p.ecosystem || ""; counts[k] = (counts[k] || 0) + 1; });
     const ecos = Object.keys(counts).sort((a, b) => (a.toLowerCase() || "zzz").localeCompare(b.toLowerCase() || "zzz"));
     ecEl.innerHTML = `<span class="flabel">Ecosystem</span>` + ecos.map(e =>
       `<div class="chip kind ${state.eco === e ? "on" : ""}" data-eco="${ESC(e)}">${ESC(ECO_LABEL(e))} <span class="n">${counts[e]}</span></div>`).join("");
@@ -5982,6 +5996,10 @@ function archCardHTML(a) {
   </div>`;
 }
 
+/* A card sits under every family it lists, except when one family is chosen:
+   then only under that one. */
+const groupFams = p => state.fam !== null ? [state.fam] : p.families;
+
 function famSectionHTML(f, items, card) {
   return `<section class="group fam" style="--fc:${famColor(f, 70)};--fb:${famColor(f, 55, .5)}">
     <h2><span class="fdot"></span>${ESC(f)} <span class="cnt">${items.length}</span><span class="bar"></span></h2>
@@ -6004,7 +6022,7 @@ function render() {
       const items = list.filter(a => a.era === r);
       if (!items.length) return "";
       const groups = {};
-      items.forEach(a => { (groups[a.family] = groups[a.family] || []).push(a); });
+      items.forEach(a => groupFams(a).forEach(f => { (groups[f] = groups[f] || []).push(a); }));
       return `<section class="band era-${r}" id="${r}">
         <div class="bhead"><h2>${ERA_LABEL[r]} <span class="cnt">${items.length}</span></h2>
           <span class="blurb">— ${ERA_BLURB[r]}</span></div>
@@ -6024,7 +6042,7 @@ function render() {
       if (!items.length) return;
       // Inside a band, one group per family, cards ordered by ecosystem.
       const groups = {};
-      items.forEach(p => { (groups[p.family] = groups[p.family] || []).push(p); });
+      items.forEach(p => groupFams(p).forEach(f => { (groups[f] = groups[f] || []).push(p); }));
       const byEco = (a, b) => (a.ecosystem.toLowerCase() || "zzz").localeCompare(b.ecosystem.toLowerCase() || "zzz")
         || (a.name || a.domain).toLowerCase().localeCompare((b.name || b.domain).toLowerCase());
       out += `<section class="band k-${kind}" id="${kind}">

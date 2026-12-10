@@ -588,7 +588,7 @@ const PROJECTS = [
   },
   {
     "name": "",
-    "domain": "https://ingmmo.com/binario-xvi",
+    "domain": "https://ingmmo.com/binario-xvi/",
     "ecosystem": "Games",
     "service": "Binario XVI",
     "be": "",
@@ -640,7 +640,7 @@ const PROJECTS = [
   },
   {
     "name": "",
-    "domain": "https://ingmmo.com/dirigente-movimento",
+    "domain": "https://ingmmo.com/dirigente-movimento/",
     "ecosystem": "Games",
     "service": "Dirigente Movimento",
     "be": "",
@@ -1180,6 +1180,19 @@ const PROJECTS = [
     "fe": "",
     "others": "",
     "description": "The great board, sowing, dice and guessing games of human history from every continent - senet, go, mancala, a dreidel at Hanukkah - with their rules, their history and a live shared table on the JustPlay engine.",
+    "forward": "",
+    "attention": "ok",
+    "featured": ""
+  },
+  {
+    "name": "",
+    "domain": "harris.openhistortymaps.org",
+    "ecosystem": "OpenHistoryMap",
+    "service": "harris-mcp",
+    "be": "",
+    "fe": "",
+    "others": "",
+    "description": "",
     "forward": "",
     "attention": "ok",
     "featured": ""
@@ -1885,7 +1898,7 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/palermo_1282",
     "description": "Vespri 1282: a bilingual (IT/EN) Forged in the Dark one-shot set in Palermo in February-March 1282, run as a four-table convention event for 28-35 players with 32 faction playbooks, historical NPCs and a scoring system for the outcome. Written in XeLaTeX with RDF annotations against RPG-Schema and OpenHistoryMap, licensed CC BY-SA 4.0 and sold on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG",
+    "family": "Fantasy Worlds & RPG, Maps & History",
     "status": ""
   },
   {
@@ -1898,7 +1911,7 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/genova-1507",
     "description": "Genova 1507 - La Rivolta contro la Francia: a bilingual (IT/EN) Forged in the Dark one-shot for four tables and 16-20 players, in which the four great houses (Doria, Spinola, Fieschi, Grimaldi) decide the fate of Genoa under the French governor. LuaLaTeX manual with RPG-Schema annotations and OpenHistoryMap references, published on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG",
+    "family": "Fantasy Worlds & RPG, Maps & History",
     "status": ""
   },
   {
@@ -1911,7 +1924,7 @@ const SERVICES = [
     "repo": "",
     "description": "La Corona di Poseidonia: a multi-table one-shot set around 1600 in southern Italy (Salerno, Paestum, Cilento) with five simultaneous tables, where four factions play different systems (D&D 3.5, D&D 5e, Forged in the Dark and a custom narrative system) and a final table of renegade cultists plays against their combined results. LaTeX manual on the rpgtex D&D template; by Marco Montanari and Emanuele Bombardelli, published on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG",
+    "family": "Fantasy Worlds & RPG, Maps & History",
     "status": ""
   },
   {
@@ -5832,7 +5845,7 @@ function buildGraph(projects, services, maps) {
     if (!n) {
       // `kind` is the node type (svc / eco / map); `cat` is the service's
       // product / tool / library category from the catalog.
-      n = { key, kind: "svc", cat: "product", era: "current", fam: "", name, types: [], subtypes: [], pkg: "", repo: "", desc: "", depDesc: "",
+      n = { key, kind: "svc", cat: "product", era: "current", fam: "", fams: [], name, types: [], subtypes: [], pkg: "", repo: "", desc: "", depDesc: "",
             uses: [], deploys: [], ecos: [], catEcos: [], domains: [], maps: [],
             deployed: false, featured: false, nok: false };
       nodes.push(n); byKey.set(key, n);
@@ -5845,7 +5858,8 @@ function buildGraph(projects, services, maps) {
     const n = svcNode(s.name);
     n.cat = kindOf(s);
     n.era = eraOf(s);
-    n.fam = n.fam || s.family || "";
+    n.fams = uniq(n.fams.concat(famsOf(s)));
+    n.fam = n.fam || n.fams[0] || "";
     n.types = uniq(n.types.concat(splitList(s.type)));
     n.subtypes = uniq(n.subtypes.concat(splitList(s.subtype)));
     n.uses = uniq(n.uses.concat(splitList(s.uses)));
@@ -5892,6 +5906,7 @@ function buildGraph(projects, services, maps) {
   const efam = ecoFamilies(services);
   nodes.filter(n => n.kind === "svc").forEach(n => {
     n.fam = n.fam || n.ecos.map(e => efam[norm(e)]).find(Boolean) || OTHER_FAMILY;
+    if (!n.fams.length) n.fams = [n.fam];
   });
 
   // Ecosystem hubs. Hues are spread by the golden angle over the sorted list so
@@ -6105,13 +6120,16 @@ function placeLoose() {
    ecosystem, then name. */
 const CELL_W = 150, CELL_H = 74, COL_GAP = 70, BAND_GAP = 96;
 let LAYOUT = null;
+// The column a service stands in: its main family, or the chosen one if it
+// lists that too (a family filter must not scatter its members).
+const colFam = n => state.fam !== null && n.fams.includes(state.fam) ? state.fam : n.fam;
 function computeLayers(snap) {
   const svc = G.nodes.filter(n => n.vis && n.kind === "svc");
-  const fams = uniq(svc.map(n => n.fam)).sort(famSort);
+  const fams = uniq(svc.map(colFam)).sort(famSort);
   const layers = KINDS.filter(k => svc.some(n => n.cat === k));
   const cell = {};
   fams.forEach(f => layers.forEach(k => { cell[f + "|" + k] = []; }));
-  svc.forEach(n => cell[n.fam + "|" + n.cat].push(n));
+  svc.forEach(n => cell[colFam(n) + "|" + n.cat].push(n));
   const ord = (a, b) => ((a.ecos[0] || "~").toLowerCase().localeCompare((b.ecos[0] || "~").toLowerCase())) ||
     a.name.toLowerCase().localeCompare(b.name.toLowerCase());
   Object.values(cell).forEach(list => list.sort(ord));
@@ -6225,7 +6243,7 @@ function visible(n) {
   if (n.kind === "eco") return !LAYERS() && (state.eco === null ? !state.undeployed : n.name === state.eco);
   if (!state.eras[n.era]) return false;
   if (!state.kinds[n.cat]) return false;
-  if (state.fam !== null && n.fam !== state.fam) return false;
+  if (state.fam !== null && !n.fams.includes(state.fam)) return false;
   if (state.undeployed && n.deployed) return false;
   if (state.featured && !n.featured) return false;
   if (state.attn && !n.nok) return false;
@@ -6824,7 +6842,7 @@ function svcPanel(n) {
 
   return `<div class="close" title="Close">✕</div>
     <div>
-      <div class="fam" style="--fc:${famColor(n.fam, 70)}">${ESC(n.fam)}${n.ecos.length ? ` · ${n.ecos.map(ESC).join(", ")}` : ""}</div>
+      <div class="fam" style="--fc:${famColor(n.fam, 70)}">${n.fams.map(ESC).join(" + ")}${n.ecos.length ? ` · ${n.ecos.map(ESC).join(", ")}` : ""}</div>
       <div class="eyebrow">${n.deployed ? "Deployed" : "Catalog only · not deployed"}</div>
       <h2>${n.featured ? '<span class="star">★</span> ' : ""}${ESC(n.name)}</h2>
     </div>
@@ -6879,7 +6897,7 @@ function renderChips() {
   const allSvc = G.nodes.filter(n => n.kind === "svc");
   const svc = allSvc.filter(n => state.eras[n.era]);
   const fCounts = {};
-  svc.forEach(n => { fCounts[n.fam] = (fCounts[n.fam] || 0) + 1; });
+  svc.forEach(n => n.fams.forEach(f => { fCounts[f] = (fCounts[f] || 0) + 1; }));
   const fams = Object.keys(fCounts).sort(famSort);
   const feat = svc.filter(n => n.featured).length;
   const nok = svc.filter(n => n.nok).length;
@@ -6912,7 +6930,7 @@ function renderChips() {
   if (state.fam === null) ecEl.innerHTML = "";
   else {
     const counts = {};
-    svc.filter(n => n.fam === state.fam).forEach(n => n.ecos.forEach(e => { counts[e] = (counts[e] || 0) + 1; }));
+    svc.filter(n => n.fams.includes(state.fam)).forEach(n => n.ecos.forEach(e => { counts[e] = (counts[e] || 0) + 1; }));
     const ecos = Object.keys(counts).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     ecEl.innerHTML = `<span class="flabel">Ecosystem</span>` + ecos.map(e =>
       `<div class="chip kind ${state.eco === e ? "on" : ""}" data-eco="${ESC(e)}">${ESC(e)} <span class="n">${counts[e]}</span></div>`).join("");

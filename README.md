@@ -22,7 +22,8 @@ A service with the column left blank gets a kind guessed from its `type`.
 
 Ecosystems are grouped into **families** (the catalog's `famiglia` column): Maps &
 History, Fantasy Worlds & RPG, Games, Knowledge & AI, Apps & SaaS, Dev &
-Infrastructure, Clients. Inside each kind's band the list is grouped by family,
+Infrastructure, Clients. A service can list several, comma-separated; the first
+sets its colour. Inside each kind's band the list is grouped by family,
 each card names its ecosystem, and the filter row offers families; picking one
 opens a second row with that family's ecosystems.
 

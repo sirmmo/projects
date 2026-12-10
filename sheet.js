@@ -98,13 +98,19 @@ const famHue = f => FAMILY_HUE[f] != null ? FAMILY_HUE[f]
 const famColor = (f, l = 68, a = 1) => { const h = famHue(f); return h == null ? `rgba(150,160,185,${a})` : `hsla(${h},62%,${l}%,${a})`; };
 /* The family an ecosystem belongs to, read off the catalog: the family most of
    its services are filed under. Used for rows the catalog does not describe. */
+/* `famiglia` can list several families ("Fantasy Worlds & RPG, Maps & History").
+   The first is the service's main one: it sets the colour and the graph column.
+   Every one listed counts for filters, chips and grouping. */
+const famsOf = s => splitList(s && s.family);
+
 function ecoFamilies(services) {
   const votes = {};
   (services || []).forEach(s => {
-    if (!s.family) return;
+    const f = famsOf(s)[0];
+    if (!f) return;
     splitList(s.ecosystem).forEach(e => {
       const v = votes[norm(e)] = votes[norm(e)] || {};
-      v[s.family] = (v[s.family] || 0) + 1;
+      v[f] = (v[f] || 0) + 1;
     });
   });
   const out = {};
@@ -154,9 +160,12 @@ function enrich(projects, services, maps) {
   const efam = ecoFamilies(services);
   return projects.map(p => {
     const svcs = servicesFor(p, idx);
+    const listed = uniq(svcs.flatMap(famsOf));
+    const families = listed.length ? listed : [efam[norm(p.ecosystem)] || OTHER_FAMILY];
     return Object.assign({}, p, {
       kind: bestKind(svcs.map(kindOf)),
-      family: svcs.map(s => s.family).find(Boolean) || efam[norm(p.ecosystem)] || OTHER_FAMILY,
+      family: families[0],
+      families,
       types: uniq(svcs.flatMap(s => splitList(s.type))),
       subtypes: uniq(svcs.flatMap(s => splitList(s.subtype))),
       repos: uniq(svcs.map(s => s.repo).filter(Boolean)),

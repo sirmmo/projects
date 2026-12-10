@@ -68,6 +68,13 @@ Things that will bite you:
   works (sorted after them, hue hashed from the name). A row the catalog does
   not describe takes the family of its ecosystem (`ecoFamilies()`, a vote over
   the catalog). In the graph it is `n.fam`; hubs take their members' majority.
+  The column may list **several families**, comma-separated: `famsOf()` splits
+  it. The first is the main one (colour, graph column, ecosystem vote); all of
+  them count for filters, chip counts and grouping (`p.families`, `n.fams`).
+  A deployed row gets the union of its services' families. The list puts a
+  card under each of its families unless one is chosen (`groupFams()`); the
+  layered graph puts a node in the chosen family's column if it lists it
+  (`colFam()`), else in its main one.
 - `stato` gives a service its **era**: blank is current; `da rivedere`
   (*to revisit*) and `antichità` (*antiquities*) file the old GitHub repos.
   `eraOf()` in `sheet.js` reads it. The graph shows only current services until
