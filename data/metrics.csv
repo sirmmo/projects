@@ -61,7 +61,7 @@ drivelite,Go,Go 79% · HTML 13% · CSS 5% · JavaScript 3%,6225,24,219,server,20
 ECB-LAD,LaTeX,LaTeX 99% · YAML 1%,5297,35,287,server,2026-12-10
 Events of 911,TypeScript,TypeScript 83% · Python 9% · JavaScript 3% · CSS 3%,5979,30,303,server,2026-12-10
 federicaiannicelli.com,CSS,CSS 36% · LESS 26% · HTML 20% · JavaScript 15%,24016,85,859,github,2026-12-10
-Figures of a Future Past,TeX,TeX 98% · SVG 1% · YAML 1%,6218,32,343,server,2026-12-10
+Figures of a Future Past,LaTeX,LaTeX 63% · TeX 34% · SVG 1% · YAML 1%,6218,32,343,server,2026-12-10
 Florian,Python,Python 100%,24191,354,1423,server,2026-12-10
 flowly,Python,Python 43% · TypeScript 36% · HTML 10% · Sass 10%,55946,526,3000,server,2026-12-10
 flowly desktop,Rust,Rust 69% · JavaScript 19% · HTML 8% · CSS 4%,1261,7,56,server,2026-12-10
@@ -70,7 +70,7 @@ GaiaWM,Python,Python 99% · HTML 1%,3362,32,171,server,2026-12-10
 games.ofancientrome.org,Python,Python 61% · JavaScript 20% · CSS 15% · HTML 3%,1447,14,81,server,2026-12-10
 games.ofthepast.org,Python,Python 77% · JavaScript 12% · CSS 9% · HTML 2%,2625,14,154,server,2026-12-10
 Gangland Bologna,TOML,TOML 77% · JSON 23%,381,7,12,server,2026-12-10
-Genova,TeX,TeX 99% · YAML 1%,8748,35,552,server,2026-12-10
+Genova,LaTeX,LaTeX 99% · YAML 1%,8748,35,552,server,2026-12-10
 geobard,HTML,HTML 43% · Python 41% · CSS 16%,1222,7,63,server,2026-12-10
 geocontext,HTML,HTML 100%,529,1,34,server,2026-12-10
 geocontext app,Svelte,Svelte 47% · Rust 32% · TypeScript 11% · CSS 10%,6786,30,245,server,2026-12-10
