@@ -7,7 +7,7 @@ AI Proxy,Python,Python 87% · HTML 13%,3272,28,182,server,2026-12-10
 aitomaton,Python,Python 89% · HTML 11%,5081,27,329,server,2026-12-10
 AMOL-ontorag,Python,Python 84% · JavaScript 9% · HTML 6%,1496,10,84,server,2026-12-10
 Android-ClassContentProvider,Java,Java 100%,427,14,13,github,2026-12-10
-Android-OsCar,BASH,BASH 57% · Java 43%,213,3,10,github,2026-12-10
+Android-OsCar,Shell,Shell 57% · Java 43%,213,3,10,github,2026-12-10
 angular-webdav,TypeScript,TypeScript 81% · JavaScript 19%,1349,20,82,github,2026-12-10
 apps.mmo.it,HTML,HTML 100%,43,3,1,github,2026-12-10
 AQRestLib,Java,Java 100%,647,14,31,github,2026-12-10
@@ -35,7 +35,7 @@ CityOnFire,CSS,CSS 91% · TypeScript 6% · HTML 2% · JavaScript 1%,9304,58,226,
 cityopensource,TypeScript,TypeScript 99% · Python 1%,121220,1033,6856,server,2026-12-10
 CityOpenSource WordPress plugin,PHP,PHP 98% · JavaScript 2%,272,17,27,github,2026-12-10
 Citysim,Rust,Rust 48% · C++ 26% · C Header 9% · HTML 7%,83876,465,4205,server,2026-12-10
-ckanext-rer,Python,Python 55% · HTML 30% · BASH 13% · Shell 2%,221,14,11,github,2026-12-10
+ckanext-rer,Python,Python 55% · HTML 30% · Shell 15%,221,14,11,github,2026-12-10
 CMB,C#,C# 88% · XAML 12%,759,11,37,github,2026-12-10
 ColDb,Java,Java 100%,127,7,3,github,2026-12-10
 coldrop,JavaScript,JavaScript 75% · HTML 25%,371,5,13,github,2026-12-10
@@ -61,7 +61,7 @@ drivelite,Go,Go 79% · HTML 13% · CSS 5% · JavaScript 3%,6225,24,219,server,20
 ECB-LAD,LaTeX,LaTeX 99% · YAML 1%,5297,35,287,server,2026-12-10
 Events of 911,TypeScript,TypeScript 83% · Python 9% · JavaScript 3% · CSS 3%,5979,30,303,server,2026-12-10
 federicaiannicelli.com,CSS,CSS 36% · LESS 26% · HTML 20% · JavaScript 15%,24016,85,859,github,2026-12-10
-Figures of a Future Past,LaTeX,LaTeX 63% · TeX 34% · SVG 1% · YAML 1%,6218,32,343,server,2026-12-10
+Figures of a Future Past,LaTeX,LaTeX 98% · SVG 1% · YAML 1%,6218,32,343,server,2026-12-10
 Florian,Python,Python 100%,24191,354,1423,server,2026-12-10
 flowly,Python,Python 43% · TypeScript 36% · HTML 10% · Sass 10%,55946,526,3000,server,2026-12-10
 flowly desktop,Rust,Rust 69% · JavaScript 19% · HTML 8% · CSS 4%,1261,7,56,server,2026-12-10
@@ -123,7 +123,7 @@ Key-ness,Python,Python 71% · HTML 29%,1112,38,42,github,2026-12-10
 Keynes ipertesti,HTML,HTML 98% · CSS 2%,151699,1223,9754,server,2026-12-10
 knowteam,HTML,HTML 52% · Python 48%,727,23,29,github,2026-12-10
 kraft-ai,JavaScript,JavaScript 100%,11,1,0,github,2026-12-10
-La Corona di Poseidonia,TeX,TeX 98% · SVG 1% · YAML 1%,6073,23,351,server,2026-12-10
+La Corona di Poseidonia,LaTeX,LaTeX 98% · SVG 1% · YAML 1%,6073,23,351,server,2026-12-10
 LCARS design system,TypeScript,TypeScript 46% · Stylus 28% · JavaScript 26% · TypeScript Typings 1%,8438,146,353,server,2026-12-10
 LCARS OFM Chrome,Sass,Sass 79% · TypeScript 17% · HTML 4%,12067,77,379,server,2026-12-10
 Le Mude,TOML,TOML 100%,2545,5,150,server,2026-12-10
@@ -257,7 +257,7 @@ Urban Fabric,HTML,HTML 67% · Python 33%,823,30,28,github,2026-12-10
 url.is,Python,Python 78% · HTML 22%,215,12,11,github,2026-12-10
 VacationER,C#,C# 85% · XAML 14% · Powershell 1%,1247,28,70,github,2026-12-10
 Vertigo,Python,Python 100%,103,13,8,github,2026-12-10
-Vespri,TeX,TeX 99% · YAML 1%,6753,32,354,server,2026-12-10
+Vespri,LaTeX,LaTeX 99% · YAML 1%,6753,32,354,server,2026-12-10
 VivaCity,Python,Python 67% · HTML 20% · CSS 13%,3797,68,189,github,2026-12-10
 wifi share,Python,Python 55% · HTML 31% · CSS 8% · JavaScript 7%,7780,75,376,server,2026-12-10
 WiFiGuest,Python,Python 100%,856,19,52,github,2026-12-10

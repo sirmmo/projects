@@ -180,8 +180,19 @@ def scc(folders, skip=()):
     return json.loads(res.stdout or "[]")
 
 
+# Names scc gives the same files from run to run (.tex is TeX one week and
+# LaTeX the next); merged so a renaming never shows up as a change.
+SAME_AS = {"TeX": "LaTeX", "BASH": "Shell"}
+
+
 def summarise(langs):
-    langs = [l for l in langs if l.get("Name") not in MISDETECTED]
+    merged = {}
+    for l in langs:
+        name = SAME_AS.get(l.get("Name"), l.get("Name"))
+        m = merged.setdefault(name, {"Name": name, "Code": 0, "Count": 0, "Bytes": 0})
+        for k in ("Code", "Count", "Bytes"):
+            m[k] += l.get(k, 0)
+    langs = [l for l in merged.values() if l["Name"] not in MISDETECTED]
     code = [l for l in langs if l.get("Name") not in NOT_CODE and l.get("Code", 0) > 0]
     total = sum(l["Code"] for l in code)
     if not total:
