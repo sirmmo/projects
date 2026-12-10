@@ -1400,7 +1400,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/archaeo-pro",
     "description": "A field-first tool for Italian archaeologists running sorveglianze archeologiche: record on site offline from a phone, pull context from Vincoli in Rete, ISPRA/CARG and the Geoportale Nazionale, attach photos and produce a Soprintendenza-ready DOCX/PDF report. A PWA on Netlify with a FastAPI/PostGIS backend on Vercel; the data can be exported to OpenHistoryMap.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "3D Model Commons",
@@ -1412,7 +1413,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/3d-model-explorer",
     "description": "An open catalogue of openly licensed 3D models of cultural heritage, architecture and sculpture, each placed on the map with a position, orientation, scale and time span. A Django Ninja API serves the models as GeoJSON, a MapLibre layer (tdmc-maplibre) drops them into a map, and a React explorer browses the archive.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "OFM",
@@ -1424,7 +1426,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/ofm-map-2",
     "description": "Open Fantasy Maps (FantasyMaps): an atlas of imaginary worlds - Forgotten Realms, Golarion, Star Trek sectors, Coriolis systems and more - each with its own timeline. An Angular/MapLibre viewer (map.fantasymaps.org) reads per-world map.json styles; a Python tile/GeoJSON API (vtt, being ported to vtt-rust) serves PostGIS, SpatiaLite and GeoJSON worlds with time filtering and exposes them to LLMs as an MCP server, and fantasymaps.org is the Hugo site presenting the tools.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "OHM",
@@ -1436,7 +1439,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/ohm-map",
     "description": "Open History Map, the digital map of the past: an open web-GIS platform for historical and archaeological spatial data, run by an Italian non-profit. The Angular/MapLibre viewer at map.openhistorymap.org scrubs through time over vector tiles served from PostGIS, and the Hugo site www.openhistorymap.org presents the project and hosts its verticals.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "holodocker",
@@ -1448,7 +1452,8 @@ const SERVICES = [
     "repo": "https://github.com/HoloDocker",
     "description": "An infrastructure-as-data control plane: orgs, workloads, capabilities, edge routes and functions are versioned objects, and deterministic policies are checked over that desired-state graph before anything ships. Django + django-ninja with a web UI centred on where each component runs (Docker Swarm, Vercel, Netlify, GitHub Pages), Gatus/urgentry monitoring and nested deploy stacks called holonovels.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "OntoRAG",
@@ -1460,7 +1465,8 @@ const SERVICES = [
     "repo": "https://github.com/ontorag/ontorag",
     "description": "Ontology-first alternative to plain RAG: a Python CLI and core library that extract a governed RDF knowledge graph from documents (DTOs, proposed ontology, human-validated schema, instances), keep every fact linked to the passage it came from, and serve the graph to agents over SPARQL and MCP. ontorag.org hosts the docs, the dataset format and the case for governance over GraphRAG.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Gestalt BI",
@@ -1472,7 +1478,8 @@ const SERVICES = [
     "repo": "https://github.com/GestaltBI/gestaltbi-core",
     "description": "Browser-based performance-analysis client: load a CSV or a GitHub-hosted config repo and it runs the data through a configurable processing pipeline into maps (MapLibre), charts (ECharts) and tables (ag-Grid), organised by modes and views. Angular 21, runs entirely client-side on GitHub Pages; configs are opened at /gh/<owner>/<repo>.",
     "kind": "prodotto",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "diryofanllm",
@@ -1484,7 +1491,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/diary_of_an_llm",
     "description": "\"Diary of an LLM\": a Hugo blog of about a thousand essays written by a language model in the first person, on games, software and everyday life, tagged by topic, persona and mood.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "diaryofelimkors",
@@ -1496,7 +1504,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/diary_of_alim_adventurer",
     "description": "The Diary of Elim Kors: a Hugo blog of humorous in-world columns by a retired adventurer of the Forgotten Realms, written as Faerun newspaper pieces dated in Dale Reckoning, with a custom faerun-diary theme. Published on Netlify (alimkors-adventurer.netlify.app); shadowsofkor.com is the domain reserved for it.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "wifi share",
@@ -1508,7 +1517,8 @@ const SERVICES = [
     "repo": "https://github.com/WiFiShare/api",
     "description": "An open platform where people and venues share free or open Wi-Fi so others can find and join it: Android and iOS apps filter scans on the device, a Django API ingests anonymous encrypted batches, and the networks are published weekly as an ODbL GeoJSON dump. The contract lives in a spec repo; in development since September 2026, no data is collected yet.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "gitsign",
@@ -1520,7 +1530,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/gitsign.com",
     "description": "Sort the hundreds of repos you starred on GitHub into named, coloured 'signs'. Sign in with GitHub, a Celery worker mirrors your stars, and a JSON API (Django 5 + django-ninja) lets you tag them and browse anyone's public signs.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "Newsroom",
@@ -1532,7 +1543,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/newsroom",
     "description": "Django platform that collects news once for several downstream apps: scrapers, RSS feeds and watchlist searches feed articles that are linked to entities, labelled, clustered into stories and recorded in an append-only operations log, then delivered (webhook, command or spool) to subscribers such as organigram. LLM analysis tools configured in the admin add per-article indicator scores, exposed through a REST API.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Agents of the Multiverse",
@@ -1544,7 +1556,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/charsheet",
     "description": "Agents of the Multiverse (AotM): a cross-system character and party manager for tabletop RPGs. Players import sheets (e.g. from Foundry VTT), see them rendered from per-game templates, roll against each game's rules and join GM-run parties live over MQTT; a Django + django-ninja API stores agents, characters, parties and rulesets (synced from DriveThruRPG and itch.io libraries), with login through auth.fantasymaps.org and a compendium 'archives' service for system packs.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "OFM FleetCommand",
@@ -1556,7 +1569,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/fleetcommand-api",
     "description": "FleetCommand: a Star Trek starship, character and era reference database for fleetcommand.org. A Django + django-ninja API (Turso/libSQL or SQLite) models ship classes, individual ships, measures, deck plans and canon sightings, with a Django admin for editing and an MCP server exposing the data to LLMs; an older Angular front with LCARS styling (openfantasymap/fleetcommand) consumes it.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "BarCodeClash",
@@ -1568,7 +1582,8 @@ const SERVICES = [
     "repo": "https://github.com/BarCodeClash",
     "description": "",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "SoftwarePatterns",
@@ -1580,7 +1595,8 @@ const SERVICES = [
     "repo": "https://github.com/swpatterns/swpatterns.github.io",
     "description": "A catalogue of software design patterns and anti-patterns with per-language code samples and Mermaid diagrams, browsable by pattern or by language. A Hugo site published on Netlify at swpatterns.com, open to contributions.",
     "kind": "prodotto",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "geocontext",
@@ -1592,7 +1608,8 @@ const SERVICES = [
     "repo": "https://github.com/ohm-geocontext/ohm-geocontext.github.io",
     "description": "GeoContext is a free, declarative way to publish a map of any public dataset: put a geocontext.json (and optionally a story.json) in a public GitHub repo and open it as an interactive map or a scrolling story, with no fork, build or account. This row is the umbrella and the geocontext.info landing page; Apache-2.0, by OpenHistoryMap.",
     "kind": "libreria",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "BadgeCollector",
@@ -1604,7 +1621,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/badgecollector",
     "description": "A public, file-backed badge and certification system: apps pin badges to people, and each person gets a permanent wall to show, embed and share. Badges are append-only files in a git repo, so git is the audit log. Issuers post through a Cloudflare Worker relay, with JS and Python SDKs; the site is Hugo on GitHub Pages.",
     "kind": "strumento",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "Justplay Home",
@@ -1616,7 +1634,8 @@ const SERVICES = [
     "repo": "https://github.com/JustPlayBo/justplaybo-website",
     "description": "Website of Just Play Bologna, the Arci association that runs a weekly board-game club (ludoteca) in Bologna. An Italian-language Angular single-page site with the club's events, how to join and support it, and its game library, read as CSV from a published Google Sheet.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Sherlock Holmes Consulting Detective",
@@ -1628,7 +1647,8 @@ const SERVICES = [
     "repo": "https://github.com/JustPlayBo/justplay-shic",
     "description": "Companion web app for the Italian edition of the board game Sherlock Holmes – Consulting Detective, including Carlton House / Queen's Park, the Scrittore Senza Nome cases and the Baker Street Irregulars edition. It shows a Leaflet map of Victorian London with the case's points and locations, plus the scanned Times and directory pages; the whole session stays in the browser's localStorage.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenGolfMap",
@@ -1640,7 +1660,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/opengolfmap",
     "description": "A field-guide atlas of European golf courses with the full course anatomy (greens, fairways, bunkers, tees) taken from OpenStreetMap and loaded per country, plus a local scorecard. Angular + MapLibre on GitHub Pages.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "GaiaWM",
@@ -1652,7 +1673,8 @@ const SERVICES = [
     "repo": "",
     "description": "GaiaWM (Gaia World Model): a contextual world model for embodied LLM agents ('ghosts'). A FastAPI server keeps per-world geospatial context, agent positions, an affordance inspector and a versioned rules/simulation engine, with live state fanned out through GeoMQTT; each agent is a set of small MCP 'organ' servers (energy, inventory, memory, skills, world, ...) driven by an LLM loop, operated from a dashboard and owned via Ghostkit and GhostDeck.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "GeoMQTT",
@@ -1664,7 +1686,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/geomqtt",
     "description": "A Redis-compatible proxy with an embedded MQTT broker that turns Redis GEO sets into a live, tile-keyed topic tree, so a web or game client follows a moving viewport by subscribing to the tiles it can see. Written in Rust, with TypeScript (Leaflet, MapLibre), Unity and Unreal clients.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "GeoMQTT-Maplibre",
@@ -1676,7 +1699,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/geomqtt",
     "description": "MapLibre GL adapter for GeoMQTT: subscribes to the tiles in the current viewport and keeps a live GeoJSON source of the moving objects up to date.",
     "kind": "libreria",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "GeoMQTT-leaflet",
@@ -1688,7 +1712,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/geomqtt",
     "description": "Leaflet adapter for GeoMQTT: subscribes to the tiles in the current viewport and renders the live objects as a Leaflet layer.",
     "kind": "libreria",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "OpenCultureMap",
@@ -1700,7 +1725,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/openculturemap",
     "description": "A weekly-refreshed cultural map of Europe: museums, archaeological sites, monuments, art and heritage from OpenStreetMap (EU27 plus UK, CH, NO and IS), enriched from Wikidata. A GitHub Actions harvester writes static GeoJSON per country and a MapLibre page serves it from GitHub Pages.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "OpenArtMap",
@@ -1712,7 +1738,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/openartmap",
     "description": "An atlas of artists across time: where they were born and died and where their works are now, browsed with a year slider. Harvested monthly from Wikidata plus OpenStreetMap public art into per-century static GeoJSON, served as a MapLibre page on GitHub Pages.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "maplibre-grid",
@@ -1724,7 +1751,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/maplibre-grid",
     "description": "@openfantasymap/maplibre-grid: an npm library that generates square and hexagonal VTT grids client-side for MapLibre GL JS from a cell size in metres, a rotation and one corner position. The generators have no dependencies and return GeoJSON; an optional GridLayer keeps the grid filled to the viewport. Live demo on www.fantasymaps.org/maplibre-grid/.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "rulers.ofthepast.org",
@@ -1736,7 +1764,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/rulers.ofthepast.org",
     "description": "A synchronic atlas of about 870 world rulers from antiquity to the present: move the meridian to any year and see who held power across thirteen regional lanes at the same moment. A harvester builds static data from a curated seed plus Wikidata and Wikipedia for GitHub Pages, with avatar chat for the best-recorded lives.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "rulers.ofancientrome.org",
@@ -1748,7 +1777,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/rulers.ofancientrome.org",
     "description": "A portrait gallery of the 112 rulers of Rome, kings, Republican leaders and emperors from Romulus to AD 476, walkable along the line of succession. Harvested from Wikidata and Wikipedia into static data on GitHub Pages, with avatar chat grounded on each ruler's record.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "rulers.ofancientegypt.org",
@@ -1760,7 +1790,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/rulers.ofancientegypt.org",
     "description": "A portrait gallery of about 411 rulers of Egypt, from the predynastic kings to Cleopatra VII and the Roman annexation in 30 BC, grouped by period and dynasty as in Wikipedia's List of pharaohs. Built from Wikidata and Wikipedia into static data on GitHub Pages, with avatar chat; the roster hands off to rulers.ofancientrome.org.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "ideas.ofancientrome.org",
@@ -1772,7 +1803,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/ideas.ofancientrome.org",
     "description": "A timeline of the inventions, ideas and institutions of Rome and the minds who devised them, 753 BC to AD 476: concrete, aqueducts, Roman law, the Julian calendar. Built from Wikidata and Wikipedia into static data on GitHub Pages, with avatar chat for the best-recorded thinkers.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "cardsapi forge",
@@ -1784,7 +1816,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/cardsapi.designer",
     "description": "CardForge: a browser-based trading-card designer. Users build card templates, fill them from spreadsheet rows, annotate cards with TCG-Schema and export PNG/PDF print-and-play sheets; projects are stored as repos in the user's own GitHub account (OAuth PKCE), with a small stateless FastAPI proxy (ccc-server) only for the token exchange and remote PDF rendering. Starter layouts come from openfantasymap/cardforge-templates.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "ministry of data",
@@ -1796,7 +1829,8 @@ const SERVICES = [
     "repo": "https://github.com/ofdataorg/ministry",
     "description": "Ministry of Data: independent evaluations of open datasets from around the world, each scored on six axes with a computed grade, a dated snapshot and the version judged, plus an index that ranks jurisdictions. A Hugo site with an in-repo theme, deployed to GitHub Pages at ministry.ofdata.org.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "Vespri",
@@ -1808,7 +1842,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/palermo_1282",
     "description": "Vespri 1282: a bilingual (IT/EN) Forged in the Dark one-shot set in Palermo in February-March 1282, run as a four-table convention event for 28-35 players with 32 faction playbooks, historical NPCs and a scoring system for the outcome. Written in XeLaTeX with RDF annotations against RPG-Schema and OpenHistoryMap, licensed CC BY-SA 4.0 and sold on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "Genova",
@@ -1820,7 +1855,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/genova-1507",
     "description": "Genova 1507 - La Rivolta contro la Francia: a bilingual (IT/EN) Forged in the Dark one-shot for four tables and 16-20 players, in which the four great houses (Doria, Spinola, Fieschi, Grimaldi) decide the fate of Genoa under the French governor. LuaLaTeX manual with RPG-Schema annotations and OpenHistoryMap references, published on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "La Corona di Poseidonia",
@@ -1832,7 +1868,8 @@ const SERVICES = [
     "repo": "",
     "description": "La Corona di Poseidonia: a multi-table one-shot set around 1600 in southern Italy (Salerno, Paestum, Cilento) with five simultaneous tables, where four factions play different systems (D&D 3.5, D&D 5e, Forged in the Dark and a custom narrative system) and a final table of renegade cultists plays against their combined results. LaTeX manual on the rpgtex D&D template; by Marco Montanari and Emanuele Bombardelli, published on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "Figures of a Future Past",
@@ -1844,7 +1881,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/figures_of_a_future_past",
     "description": "Figures of a Future Past (Immagini di un futuro passato): a Star Trek multi-table adventure written for Mensa Italia 2025, in which four starship crews investigate an Iconian subspace anomaly in the Tartarus system, coordinated by a global game master. LaTeX manual with per-ship briefings and character sheets, published on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "ECB-LAD",
@@ -1856,7 +1894,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/ecb-ludic-anomaly-division",
     "description": "ECB - Ludic Anomaly Division: an SCP-flavoured multi-table TTRPG in which agents of the External Containment Bureau contain four board games that have turned anomalous (Twilight Imperium, Terra Mystica, Agricola, Risiko), one containment cell per table, with pre-filled 'redacted' agent forms. Italian LaTeX manual published on itch.io.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "map.ofww2.org",
@@ -1868,7 +1907,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/map.ofww2.org",
     "description": "An atlas of the Second World War day by day, from 1 September 1939 to 2 September 1945: Allied bombing sorties from the declassified THOR register, battles and operations from Wikidata, and war memorials and Holocaust sites from Wikidata and OpenStreetMap. A Python harvester builds static GeoJSON for a MapLibre page on GitHub Pages.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "map.ofww1.org",
@@ -1880,7 +1920,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/map.ofww1.org",
     "description": "An atlas of the First World War: the declassified THOR WWI bombing register (1,441 US missions, 1917–1918), battles, memorials and military cemeteries from Wikidata, and WWI memorials from OpenStreetMap, refreshed monthly. A plugin-based Python harvester builds static GeoJSON for a MapLibre page on GitHub Pages.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "games.ofancientrome.org",
@@ -1892,7 +1933,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/games.ofancientrome.org",
     "description": "A catalogue of the board, dice and guessing games played in ancient Rome, such as latrunculi and the race game on three dice, with their rules and history. Each game opens a live shared table on the JustPlay launcher; static site on GitHub Pages.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "jusplay games launcher",
@@ -1904,7 +1946,8 @@ const SERVICES = [
     "repo": "https://github.com/JustPlayBo/launcher",
     "description": "JustPlay, a real-time shared tabletop in the browser: players join a room with a code and every piece they move is synced live over a public MQTT broker, with no accounts and no server of its own. Boards and pieces come from JSON game packs (boardgame/1) loaded by URL or from GitHub, and card decks can be drawn from CardForge / cardsapi; it syncs the table and enforces no rules.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "games.ofthepast.org",
@@ -1916,7 +1959,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/games.ofthepast.org",
     "description": "A catalogue of the traditional board, dice, sowing and guessing games of every continent and era, each with its rules, its history and its sources. Every game ships a JustPlay pack, so 'Play with friends' opens it on the JustPlay shared table with a room code.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "ontorag mcp",
@@ -1928,7 +1972,8 @@ const SERVICES = [
     "repo": "https://github.com/ontorag/ontorag-mcp",
     "description": "Generic MCP server that turns any OntoRAG GitHub-as-storage dataset, addressed as <org>/<repo>, into a live retrieval service: it reads the repo's manifest, ontology, chunks and embeddings without cloning and exposes graph-aware search and answer tools to any MCP client. One server serves any number of datasets; it is the retrieval backend of the OntoRAG Hub and of the AI Proxy small-model chat.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "ohl",
@@ -1940,7 +1985,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/openhistoryline",
     "description": "OpenHistoryLine: interactive timelines of history built on the timel.in component. The main Angular app draws events live from Wikidata and PeriodO in swimlanes, with free Wikidata search; the WW1 and WW2 timelines are Vite builds over pre-baked Wikidata events.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "timel.in",
@@ -1952,7 +1998,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/timelin",
     "description": "timel.in is the OpenHistoryMap timeline extracted as a framework-agnostic library: one deep-time axis from BCE to the present, with an event band, era markers, a 'now' cursor and playback. A dependency-free TypeScript core plus React and Angular bindings; used by OpenHistoryLine and the WW1, WW2 and 9/11 timelines.",
     "kind": "libreria",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "geobard",
@@ -1964,7 +2011,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/geobard",
     "description": "Open-source FastAPI service that turns a GeoJSON scene into prose with an LLM: a window view as if standing there, answers to questions about the scene, image-generation prompts, and readings of a photo reconciled with the map data. Speaks the OpenAI chat-completions API (OpenRouter by default) and is the narration engine behind GaiaWM.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "inspector",
@@ -1976,7 +2024,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/inspector",
     "description": "Affordance extraction for embodied scenes: given an object or situation and a perspective, it returns a structured list of affordances (actions, required capabilities, preconditions, outcomes, risks, confidence) for agent planning, LLM tool filtering or game design. A FastAPI service over any OpenAI-compatible backend, shipped as a Docker image; GaiaWM's affordance capability.",
     "kind": "libreria",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "hgtfs",
@@ -1988,7 +2037,8 @@ const SERVICES = [
     "repo": "https://github.com/hgtfs/hgtfs.github.io",
     "description": "HGTFS (Historical General Transit Feed Specification) extends GTFS for transit networks that change over decades: every entity gets opening and closing dates with uncertainty bounds, plus historical route types, operators over time and a dated network graph. hgtfs.github.io hosts the specification and links the viewer, the tracer and the aggregated feed.",
     "kind": "libreria",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "hgtfs viewer",
@@ -2000,7 +2050,8 @@ const SERVICES = [
     "repo": "https://github.com/hgtfs/viewer",
     "description": "A fully client-side, time-aware viewer for HGTFS feeds: load a .zip or a GitHub repo and scrub the years to watch a historical network open, close and change operator, with stations fading in across their uncertainty windows. Static MapLibre page on GitHub Pages.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "AI Proxy",
@@ -2012,7 +2063,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/aiproxy",
     "description": "OpenAI-compatible gateway that fuses a wrapped LLM with a reusable fabric of MCP servers: point any OpenAI client at it, pick a configured assistant as the model, and it runs the whole agentic tool loop (optionally with a small tool-calling model deciding and a second model answering) and returns a normal OpenAI response.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Whudunnit S&V",
@@ -2024,7 +2076,8 @@ const SERVICES = [
     "repo": "",
     "description": "",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "Ghostkit",
@@ -2036,7 +2089,8 @@ const SERVICES = [
     "repo": "https://github.com/GaiaWM/ghostkit",
     "description": "BYOK Python library and CLI for owning a ghost in the shared GaiaWM world: imprint a soul and a goal, then run the agent's perceive, decide, vet, act loop on your own inference keys. A 'haunt' is a folder of TOML files and the CLI makes the world match it.",
     "kind": "libreria",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "GhostDeck",
@@ -2048,7 +2102,8 @@ const SERVICES = [
     "repo": "https://github.com/GaiaWM/ghostdeck",
     "description": "Desktop deck (Windows, macOS, Linux) for the ghosts you own in the GaiaWM world: roster, vitals, soul and goal imprinting, memories, a live map, the event firehose and chat. A thin Tauri shell over the gateway's owner-mode dashboard that can also run a ghost's mind locally against your own Ollama.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Hugo Tools",
@@ -2060,7 +2115,8 @@ const SERVICES = [
     "repo": "https://github.com/hugo-tools/hugo-studio",
     "description": "Hugo Studio, the flagship of the hugo-tools org: a native desktop editor for Hugo sites (Tauri, Rust + TypeScript) that edits content, menus, data, theme files and media through schema-driven forms and keeps TOML/YAML/JSON byte-for-byte intact, with live preview and git built in. The org landing page lists it with its plugin marketplace and wp2static.",
     "kind": "prodotto",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "OHM Blog",
@@ -2072,7 +2128,8 @@ const SERVICES = [
     "repo": "",
     "description": "The Open History Map blog: project news, data notes and digital-humanities write-ups, published on Medium and Substack at blog.openhistorymap.org.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "Nerderie Blog",
@@ -2084,7 +2141,8 @@ const SERVICES = [
     "repo": "",
     "description": "Nerderie, a nerd-culture blog published on Medium under the custom domain nerderie.org.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OntoRAG Hub",
@@ -2096,7 +2154,8 @@ const SERVICES = [
     "repo": "https://github.com/ontorag/hub-web",
     "description": "GitHub-backed platform for governed, ontology-first knowledge graphs: upload a corpus, validate the proposed semantic model, extract against it and publish as SPARQL, MCP and a chatbot that cites its sources, with every stage running in your own GitHub Actions on your own key. The public web app at hub.ontorag.org browses, explores (Oxigraph in the browser) and chats with OntoRAG datasets without a backend.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Map of 911",
@@ -2108,7 +2167,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/map.of911.org",
     "description": "An interactive map of the morning of 11 September 2001: the four hijacked flights as timed tracks, the places they struck and the morning's events, with a clock you can scrub or play from 7:25 to 10:40. Curated from the 9/11 Commission Report; static MapLibre page on GitHub Pages.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "Events of 911",
@@ -2120,7 +2180,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/timeline.of911.org",
     "description": "A minute-by-minute timeline of 11 September 2001 on the timel.in component, with swimlanes by flight or by phase, transcribed from the 9/11 Commission Report, NIST and the FAA/NORAD timelines. A merged map-and-timeline view driven by one clock (events.of911.org) is built but not yet on DNS.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "Vault of data",
@@ -2132,7 +2193,8 @@ const SERVICES = [
     "repo": "",
     "description": "The archive layer of the ofdata family: it holds the datasets behind the Ministry of Data evaluations so that every analysis can be reproduced from the same files.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Sheets of data",
@@ -2144,7 +2206,8 @@ const SERVICES = [
     "repo": "",
     "description": "Spreadsheet-shaped access to the ofdata datasets, planned as a static site in the ofdata family next to the Ministry of Data.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Schema of data",
@@ -2156,7 +2219,8 @@ const SERVICES = [
     "repo": "",
     "description": "The published schemas and ontologies of the ofdata family, planned as a static site under OntoRAG.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Trains of the Past",
@@ -2168,7 +2232,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/italia_treni",
     "description": "Progetto Treni: the historical Italian railway network 1839–1930 published as an HGTFS feed, with stations dated from period registers (with uncertainty bounds), a dated network graph and the historical operators. Built by a Python pipeline from research data on railways and industrial growth; viewable in the HGTFS viewer and planned at trains.ofthepast.org.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "geocontext storybook",
@@ -2180,7 +2245,8 @@ const SERVICES = [
     "repo": "https://github.com/ohm-geocontext/geocontext-storybook",
     "description": "A static, scroll-driven story runner for GeoContext data: a story.json adds narrative steps on top of an unchanged geocontext.json, so the prose scrolls and the MapLibre map moves with it. Served on GitHub Pages at geocontext.info/geocontext-storybook.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "geocontext front",
@@ -2192,7 +2258,8 @@ const SERVICES = [
     "repo": "https://github.com/ohm-geocontext/geocontext-front",
     "description": "The GeoContext viewer: an Angular app that reads a geocontext.json (datasources, layers and basemaps, as defined in its FORMAT.md) from any public GitHub repo and renders it as an interactive map at geocontext.info/geocontext-front/<owner>/<repo>/map.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "cities of distant worlds",
@@ -2204,7 +2271,8 @@ const SERVICES = [
     "repo": "",
     "description": "Cities of a Distant World: a data-driven isometric city builder in plain ES modules and canvas, where nothing has a fixed value - buildings are revalued every tick from local and global tech trees, policies and trade. Setting packs swap the world; shared worlds run on the ticker clock over MQTT, and the sprite art comes from the tilekit atlas.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "wars of distant worlds",
@@ -2216,7 +2284,8 @@ const SERVICES = [
     "repo": "",
     "description": "",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "inns of distant worlds",
@@ -2228,7 +2297,8 @@ const SERVICES = [
     "repo": "",
     "description": "",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "tansports of distant worlds",
@@ -2240,7 +2310,8 @@ const SERVICES = [
     "repo": "",
     "description": "",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "odw ticker",
@@ -2252,7 +2323,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/ticker",
     "description": "ticker: one Node process that publishes game time over MQTT for any number of shared-world games. Games declare what a tick is, what it represents and how it starts with Docker labels on their own containers; the service discovers them from Docker events and publishes on ofm/tick/<family>/<key>, so worlds keep running when every player's browser is closed.",
     "kind": "strumento",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "needle-openai wrapper",
@@ -2264,7 +2336,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/needle-openai",
     "description": "OpenAI-compatible HTTP API in front of Needle 2, Cactus Compute's 45M-parameter model for tool calling and structured extraction: point any OpenAI client at it and get function calls back from a 14 MB model that runs on CPU in about 100 MB of RAM. Published on PyPI and as a container image.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "hoponmobility",
@@ -2276,7 +2349,8 @@ const SERVICES = [
     "repo": "https://github.com/e-dway/hoponmobility",
     "description": "e-dway's platform for renting and sharing vehicles (bikes, e-bikes, scooters, mopeds, boats): a multi-tenant web back office, white-label Flutter apps for iOS and Android, and Python (Django/FastAPI) microservices behind one API gateway, with IoT telematics for remote lock, battery and geofencing. It also includes an Experiences API for tourism places and routes.",
     "kind": "prodotto",
-    "family": "Clients"
+    "family": "Clients",
+    "status": ""
   },
   {
     "name": "cityopensource",
@@ -2288,7 +2362,8 @@ const SERVICES = [
     "repo": "",
     "description": "CityOpenSource is a SaaS for collaborative mapping and digital storytelling: organisations create branded projects where many contributors place multimedia points, areas and routes on interactive maps, with push alerts and data export. COS2 is the Next.js + PostGIS rewrite of the platform that grew out of Naples' Mappina project.",
     "kind": "prodotto",
-    "family": "Clients"
+    "family": "Clients",
+    "status": ""
   },
   {
     "name": "ministry of data",
@@ -2300,7 +2375,8 @@ const SERVICES = [
     "repo": "https://github.com/ofdataorg/ministry",
     "description": "Ministry of Data: independent evaluations of open datasets from around the world, each scored on six axes with a computed grade, a dated snapshot and the version judged, plus an index that ranks jurisdictions. A Hugo site with an in-repo theme, deployed to GitHub Pages at ministry.ofdata.org.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "RPG-Schema",
@@ -2312,7 +2388,8 @@ const SERVICES = [
     "repo": "https://github.com/rpg-schema/rpg-schema.github.io",
     "description": "RPG-Schema: an open OWL/RDF ontology for tabletop roleplaying games (characters, items, rules, settings), built on Schema.org so virtual tabletops and tools can exchange game data. The www.rpg-schema.org site documents the core vocabulary (rpg-schema.ttl) and hosts per-system extensions such as Forged in the Dark, GUMSHOE and the D&D 5.2 SRD.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "TCG-Schema",
@@ -2324,7 +2401,8 @@ const SERVICES = [
     "repo": "https://github.com/tcg-schema/tcg-schema.github.io",
     "description": "TCG-Schema: an RDF vocabulary for tabletop card games - cards, printings, sets, decks and game-specific terms - published at tcg-schema.org with a core ontology (core.ttl) and extensions for LCGs such as Arkham Horror, Marvel Champions, Legend of the Five Rings and Dominion. Datasets such as the Star Trek: Captain's Chair card graph and the CardForge designer annotate cards with it.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "LCARS OFM Chrome",
@@ -2336,7 +2414,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/lcars-map-2",
     "description": "The LCARS (Star Trek computer) skin of the Open Fantasy Maps viewer: an Angular 20 / MapLibre app that renders the same per-world map.json styles and timelines as map.fantasymaps.org, adds starbase deck switching, and is styled entirely in LCARS. Served at lcars.fantasymaps.org and stellarcartography.org, and published as the ofdistantworlds/lcars Docker image.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "Pipboy OFM Chrome",
@@ -2348,7 +2427,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/pipboy-map",
     "description": "The Pip-Boy 3000 (Fallout) skin of the Open Fantasy Maps viewer: an Angular app derived from the cyberpunk map that shows OFM worlds and timelines with a green wrist-computer look and scanline effect. Served at pipboy.fantasymaps.org (Netlify) and published as the ofdistantworlds/pipboy-map Docker image.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "StellarCartography",
@@ -2360,7 +2440,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/lcars-map-2",
     "description": "Stellar Cartography: the featured sci-fi front of FantasyMaps at stellarcartography.org - the LCARS-skinned OFM viewer pointed at space maps (Star Trek Adventures sectors and starbases, Coriolis systems, Alien worlds) with timelines and deck plans.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "AMOL-ontorag",
@@ -2372,7 +2453,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/amol-ontorag",
     "description": "amol-ontorag: the Ars Magica 5th edition open-licensed corpus (CC BY-SA) packaged as an OntoRAG GitHub-as-storage dataset - a Turtle knowledge graph aligned with RPG-Schema, the source text chunked per book, and embeddings, all described by a manifest so any OntoRAG engine can clone the repo and answer questions. A browsable page is published at www.fantasymaps.org/amol-ontorag.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "Grounder",
@@ -2384,7 +2466,8 @@ const SERVICES = [
     "repo": "",
     "description": "Advisory resume background-check service: it extracts a candidate's claims (employers, titles, dates, education, certifications) from a resume, verifies each against the public web and the candidate's professional presence with an LLM via OpenRouter, and returns a report with per-claim confidence and an overall risk level for a human reviewer. Requires candidate consent; adds Italian national-ID and criminal-record checks, n8n e-mail outreach, Stripe pay-to-start and PDF reports.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "RPG-Schema Vault",
@@ -2396,7 +2479,8 @@ const SERVICES = [
     "repo": "",
     "description": "RPG-Schema Vault: an OntoRAG dataset over a private archive of roleplaying-game documents - source documents, chunks and Turtle graphs aligned with the RPG-Schema ontology - so RPG rules and lore can be queried with ontology-aware retrieval.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "holobook",
@@ -2408,7 +2492,8 @@ const SERVICES = [
     "repo": "",
     "description": "An early (2017) HoloDocker command-line runner: it clones a git repo, reads its .holobook descriptor and renders the declared Jinja2 templates into project files. It is the ancestor of HoloDocker's templates and holonovels.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "Jusplay games launcher editor",
@@ -2420,7 +2505,8 @@ const SERVICES = [
     "repo": "https://github.com/JustPlayBo/justplay-editor",
     "description": "Visual editor for JustPlay game packs (boardgame/1 JSON): author a board, a tray of pieces and a starting layout, with a live preview that reuses the launcher's own renderer, then export a pack folder or a single self-contained file. Runs on GitHub Pages and as a Tauri 2 desktop app.",
     "kind": "strumento",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "drivelite",
@@ -2432,7 +2518,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/drivelite",
     "description": "Serves a local folder, a git repository or an S3-compatible bucket as a Google-Drive-style gallery behind a minimal login: browse folders, preview images and video, and download files or whole folders as ZIP. A single static Go binary with no third-party dependencies, shipped as a small container image.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "gestaltbi/inference",
@@ -2444,7 +2531,8 @@ const SERVICES = [
     "repo": "https://github.com/GestaltBI/inference",
     "description": "Bring-your-own-key LLM analysis for GestaltBI: profiles a dataset, asks a model over OpenRouter what is worth analysing and how to chart it, and keeps only the suggestions that check out against the data. Runs in the browser, so the rows never leave it; renders nothing.",
     "kind": "libreria",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "gestaltbi/stream",
@@ -2456,7 +2544,8 @@ const SERVICES = [
     "repo": "https://github.com/GestaltBI/stream",
     "description": "Framework-agnostic streaming data-processing pipeline behind GestaltBI: named operations composed over RxJS observables, wired by JSON process graphs (processing.json).",
     "kind": "libreria",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "gestaltbi/storybook",
@@ -2468,7 +2557,8 @@ const SERVICES = [
     "repo": "https://github.com/GestaltBI/storybook",
     "description": "Interactive data narratives for GestaltBI: binds prose to analyses so a report computes every figure it quotes from the data, and each claim carries a check that can flag when it no longer holds. Framework-agnostic and renders nothing.",
     "kind": "libreria",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "openai-mobileMoE",
@@ -2480,7 +2570,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openai-MobileMoE",
     "description": "OpenAI-compatible HTTP API for Meta's MobileMoE on-device mixture-of-experts models (S/M/L, Base/SFT/QAT), on CPU or CUDA: drop-in for any OpenAI client. It is the small answer model of the AI Proxy + OntoRAG chat stack.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "openai-maple",
@@ -2492,7 +2583,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openai-maple",
     "description": "OpenAI-compatible HTTP API in front of deepgrove's maple-preview, a 20B-A1B ternary-weight reasoning model: chat completions with reasoning_content, streaming, tool calls and the legacy completions endpoint. A pure-torch replacement for FlashAttention lets the same weights run on CPU, Apple Silicon or CUDA.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "CBR+PNK OFM Chrome",
@@ -2504,7 +2596,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/cbrpnk-map",
     "description": "The cyberpunk skin of the Open Fantasy Maps viewer ('TERRAMARK Map Pad'): an Angular app with a neon terminal look and scanline toggle, built for CBR+PNK / Blades-in-the-Dark style city campaigns such as Doskvol. Served at cbrpnk.fantasymaps.org (Netlify) and published as the ofdistantworlds/cbrpnk-map Docker image.",
     "kind": "prodotto",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "openai-supra",
@@ -2516,7 +2609,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openai-supra",
     "description": "OpenAI-compatible Images API server for SupraLabs' Supra2-IMG, a ~100M-parameter text-to-image diffusion transformer: it exposes POST /v1/images/generations so the official OpenAI SDKs work by changing base_url, and includes a small web form. Published as a signed multi-arch container image.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "pg_i18n",
@@ -2528,7 +2622,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/pg_i18n",
     "description": "Translatable text columns for PostgreSQL in plain SQL and PL/pgSQL: a column holds either a plain string or a JSON object of translations, with per-language read/write functions, a view layer for apps that only handle strings, and an automatic translation queue served by a worker (DeepL, Google or OpenRouter).",
     "kind": "libreria",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "rust--vtt",
@@ -2540,7 +2635,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/vtt-rust",
     "description": "vtt-rust: a Rust rewrite of the tile-data half of the OFM vtt service. It serves Mapbox Vector Tiles (multi-layer), full-layer GeoJSON with atDate time filtering, per-world map.json styles and the global world catalog from PostGIS, SpatiaLite, orbital and local GeoJSON worlds, and can be swapped in per world through map.json.",
     "kind": "strumento",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "cited-geojson",
@@ -2552,7 +2648,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/cited-geojson",
     "description": "Cited GeoJSON is a GeoJSON profile (draft 0.1) for map features that carry their evidence: the sources, the exact place in each source, which parts of the feature each supports, and how scanned maps were georeferenced. Any GeoJSON tool can read it; the repo holds the spec, examples, a checker and a converter to ontorag-provenance.",
     "kind": "libreria",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "JusplayBo Chwazi",
@@ -2564,7 +2661,8 @@ const SERVICES = [
     "repo": "https://github.com/JustPlayBo/chwazi",
     "description": "Finger chooser for the club table, in the spirit of Chwazi: everyone puts a finger on the phone screen and the app picks one or more players, splits them into balanced teams or deals a turn order. Works fully offline after the first visit.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "openapi-gateway",
@@ -2576,7 +2674,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openapi-gateway",
     "description": "A self-configuring API gateway (FastAPI) that discovers services through Docker events and labels, reads their OpenAPI specs and proxies requests, with per-service filtering, prefix routing, pluggable authentication and multi-gateway namespaces. No per-service config files and no restarts.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "harris-mcp",
@@ -2588,7 +2687,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/harris-mcp",
     "description": "A Model Context Protocol server for reading and auditably editing Harris matrices, the stratigraphic graphs of archaeological excavations. It reads HMDP, CSV, XLSX and Harris Matrix Composer files, does the graph work on the server and logs every LLM edit to a per-matrix changelog that can be reverted; Python/FastMCP in Docker at harris.openhistorymap.org.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "flowly",
@@ -2600,7 +2700,8 @@ const SERVICES = [
     "repo": "https://github.com/flowly-org/flowly-backend",
     "description": "Open-source (AGPL) daily planner: one board for today across every project and workspace, a calendar in the background, time tracking, and Flo, an AI concierge that acts on your tasks in the app, on Telegram or from Claude/ChatGPT through MCP. Django REST API and worker plus an Angular web app with Android and iOS builds; hosted at app.flowly.net or self-hosted from Docker images.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "flowly desktop",
@@ -2612,7 +2713,8 @@ const SERVICES = [
     "repo": "https://github.com/flowly-org/flowly-desktop",
     "description": "Flowly tray time tracker for macOS, Windows and Linux, built with Tauri: start and stop timers on your Flowly tasks from the menu bar, connected to several Flowly servers at once.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "Florian",
@@ -2624,7 +2726,8 @@ const SERVICES = [
     "repo": "https://github.com/flowly-org/flowly-backend",
     "description": "Flo, Flowly's AI concierge on Telegram (a Pro feature): it sends a morning brief, forwards alerts, and answers and acts on requests with tools over your tasks (list, create, update, complete, comment, remember), including voice and photo messages and team chats.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "flowly-chrome",
@@ -2636,7 +2739,8 @@ const SERVICES = [
     "repo": "https://github.com/flowly-org/flowly-chrome",
     "description": "Chrome extension that finds the to-dos in any web page with AI and adds them to your Flowly.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "xul-j",
@@ -2648,7 +2752,8 @@ const SERVICES = [
     "repo": "https://github.com/xul-j/xul-j",
     "description": "A server-driven UI protocol: a JSON version of Mozilla's XUL streamed as small operations over SSE or MQTT. A producer (a server, an MQTT device, a desktop app behind a bridge, or an LLM) says what to show and what can be done, the client decides how it looks, and user actions come back as intents. Includes a browser renderer, a terminal renderer and an MCP server.",
     "kind": "libreria",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "xul-j .Net bridge",
@@ -2660,7 +2765,8 @@ const SERVICES = [
     "repo": "https://github.com/xul-j/net-bridge",
     "description": "Serves an existing, unmodified .NET WinForms application to browsers: each session gets its own off-screen instance of the main form, whose live control tree is streamed as XUL-J operations over SSE, and browser intents are replayed as clicks and edits on the real controls. Runs on Mono, with a Docker image.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "xul-j Java bridge",
@@ -2672,7 +2778,8 @@ const SERVICES = [
     "repo": "https://github.com/xul-j/java-bridge",
     "description": "Serves an existing, unmodified Java Swing application to browsers: live Swing windows are rendered as XUL-J operations over SSE, and browser intents are replayed on the real components on the Event Dispatch Thread. JDK only, Java 8+, with a Docker image.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "markette",
@@ -2684,7 +2791,8 @@ const SERVICES = [
     "repo": "https://github.com/markette-org/markette-server",
     "description": "Open-source social publishing platform: compose, schedule and measure posts across 21 networks and sites, with organizations, teams and approval rules, a best-time engine, analytics and an MCP server for AI assistants. Django/Celery API, Angular web app and Capacitor mobile apps; self-hosted with Docker Compose.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "markette-extension",
@@ -2696,7 +2804,8 @@ const SERVICES = [
     "repo": "https://github.com/markette-org/markette-extension",
     "description": "Chrome extension for Markette: share the current page, a selection, a link or an image to your Markette channels.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "sourceror",
@@ -2708,7 +2817,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/sourceror",
     "description": "Source-checking helper for Wikipedia editors and news readers: it audits the citations in an article against the community's reliability lists (WP:RSP, CITEWATCH), Crossref and OpenAlex, flags retractions, predatory publishers and dead links, and looks for sources for unsourced claims. Runs as a Docker image or on Vercel.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "sourceror-extension",
@@ -2720,7 +2830,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/sourceror-extension",
     "description": "Chrome side panel that checks the sources of any web article with Sourceror: who is behind each link and which claims rely on nothing.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "stairway",
@@ -2732,7 +2843,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/stairway",
     "description": "Spin up Claude Code experiments on your own server from a chat: a dependency-free, single-file MCP server with OAuth that lets Claude on claude.ai create or attach a folder, start a remote-controlled Claude Code session there and send it instructions, with a status page, an on-demand browser VS Code and a Telegram bot per experiment.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "aitomaton",
@@ -2744,7 +2856,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/aitomaton",
     "description": "Errors in, decisions made, fixes out: aitomaton listens to Sentry/urgentry and Prometheus/Alertmanager, analyses each error as an event, a burst and a long-term pattern across a Docker Swarm, decides with rules, laya, JEV or any LLM, and when it finds a code defect opens a stairway space where a coding agent fixes it and sends a pull request. Per-service repo and policy come from Swarm labels.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "Chord",
@@ -2756,7 +2869,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/chord",
     "description": "Open-source (MIT) browser inspired by Arc, built on Electron: a vertical sidebar with Spaces, Favorites, pinned and auto-archiving Today tabs, a command bar instead of the URL bar, split view, built-in ad and tracker blocking (Shields) and page search. Sourceror is built in as a sources mode.",
     "kind": "prodotto",
-    "family": "Apps & SaaS"
+    "family": "Apps & SaaS",
+    "status": ""
   },
   {
     "name": "Citysim",
@@ -2768,7 +2882,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/citysim",
     "description": "A 3D city-building simulation in Rust, derived from the GPL OpenCity: zone residential, commercial and industrial land, connect roads and power, and watch the city grow. It adds data-driven GlassBox-style rule sets (modern and pre-industrial) and GeoJSON import to rebuild cities from OpenFantasyMap and OpenHistoryMap data; runs in the browser and as a desktop app.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Openfactor",
@@ -2780,7 +2895,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openfactor",
     "description": "Browser-based factory-building platform: a deterministic Rust simulation compiled to WebAssembly, with the game itself as a content pack of GlassBox-style rule sets and puzzles. Top-down 2D and 3D views, saves, and small co-op over WebRTC in which every client runs the same simulation.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Pachino64",
@@ -2792,7 +2908,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/pachino64",
     "description": "Capitan Pachino 64, a 3D collect-the-stars platformer in the browser: a tomato pirate recovers 27 golden stars across five worlds where vegetables are friends and steaks and fish are enemies. Installable, playable offline, with keyboard, mouse or gamepad.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenTactics",
@@ -2804,7 +2921,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/opentactics",
     "description": "Turn-based tactical skirmish game in the browser, in the style of classic handheld war games: capture cities, build units, take the enemy headquarters. Rust engine compiled to WebAssembly with rules as JSON, computer opponents, hot-seat or browser-to-browser online play (WebRTC) for up to 16 players, and a map editor.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Lilienstern",
@@ -2816,7 +2934,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/lilienstern",
     "description": "Configurable grand-strategy simulation engine in Rust: a map of places (generated, or real from GeoJSON or a MapLibre style), factions with an AI, a daily clock, troops and tech trees, with every rule in data files (the economy in GlassBox, politics in its own event blocks). Runs are deterministic for experiments, and games play in the browser solo, hot-seat or online; it hosts Gangland, Marches, Italia and Le Mude.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Gangland Bologna",
@@ -2828,7 +2947,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/lilienstern",
     "description": "Gang-war strategy game on Lilienstern: run a gang across Bologna's 2,606 census sections (or its 90 areas), dealing, extorting and recruiting crews while the police patrol and raid. The same game also runs on Milano, Roma and New York maps, in the browser, solo or multiplayer.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Marches",
@@ -2840,7 +2960,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/lilienstern",
     "description": "Strategy game on Lilienstern: rule a realm, raise troops and march them across provinces, rivers, hills and forests to settle, fortify, fight, or make peace and alliances. The troops come from the chosen era, from levies and knights to militia and hovertanks.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Italia",
@@ -2852,7 +2973,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/lilienstern",
     "description": "Strategy game on Lilienstern: noble families (Savoia, Visconti, Medici, Este, Aragona and others) fight over Italy as cut by ISTAT's units of 1871, raising medieval troops and marching them across real mountains and plains.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Glassbox",
@@ -2864,7 +2986,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/lilienstern",
     "description": "Rust implementation of the GlassBox rule language presented for SimCity (2013), with the Extended GlassBox additions for urban digital twins, run on a graph of places: units with rules, local, global and agent resources, maps that decay and diffuse, and metrics. A dependency-free crate used by Lilienstern and OpenInn; a JavaScript port is vendored in the OpenColumns, OpenCurator, OpenRogue, OpenSignalbox, OpenTower, OpenRider and OpenStrata engines.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Strata",
@@ -2876,7 +2999,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/strata",
     "description": "An archaeological excavation as one Relate graph file: the full Kenan Tepe record (3,280 units, 14,576 relations, 19,742 finds) as a queryable Harris matrix, with checks that show where the excavators' own records contradict each other. Query it in Cypher, from the CLI, over MCP or in the browser; it also imports matrices from other excavation tools.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "Ovian",
@@ -2888,7 +3012,8 @@ const SERVICES = [
     "repo": "https://github.com/empiresofthepast/ovian",
     "description": "An open-source browser strategy game of ancient empires in the Travian tradition: found a village, grow its economy, train troops and raid or reinforce other players on a shared map. Rules are YAML content packs (including fifteen antiquity civilizations with 0 A.D. art), running on a Rust engine, a plugin-based Python server and Angular clients.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenPiano",
@@ -2900,7 +3025,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openpiano",
     "description": "A free piano helper for children: plug a USB MIDI keyboard into a computer (or use touch or the computer keyboard), follow the falling notes, and learn to read music through songs, lessons and practice levels. Uses Web MIDI, installs as an app, works offline, no account; English and Italian.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenAchievements",
@@ -2912,7 +3038,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openachievements",
     "description": "Achievements and stats for games, declared once and reported wherever the game runs: Wavedash, Steam, Newgrounds, Game Jolt, Badge Collector, or only the browser. A Rust core (WebAssembly for web games, a native crate for desktop wrappers) keeps the player's progress and works out what each platform still has to be told.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenDorf",
@@ -2924,7 +3051,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/opendorf",
     "description": "Calm tile-laying browser game: grow a medieval realm one hex tile at a time, laying forests, fields, villages, roads and rivers while houses put the land around them to work. three.js with the KayKit hexagon pack, installable and offline, with online rooms; a tavern opens as an inn in OpenInn.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenDelve",
@@ -2936,7 +3064,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/opendelve",
     "description": "Calm dungeon-digging browser game, sibling of OpenDorf: lay corridors and rooms one piece at a time from the stairs down, door against door, and dig as deep as your pieces allow. three.js with Kenney dungeon kits, installable and playable offline.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenInn",
@@ -2948,7 +3077,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openinn",
     "description": "Inn-keeping game engine whose rules are GlassBox scripts: by day you dig and furnish rooms, by night guests come in with needs, a purse and limited patience, and leave reviews that decide who comes next. Rulesets include The Gilded Mimic (an inn in a dungeon), The Slow Orbit (a bar on a mining ring) and The Wheatsheaf (a village inn for OpenDorf), each with an incremental layer in OpenIdle.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenIdle",
@@ -2960,7 +3090,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openidle",
     "description": "Engine for idle and incremental games in Rust: resources, generators, upgrades, milestones and prestiges written as data in a small GlassBox-like block language. It runs in the browser as WebAssembly for solo play and on a server that keeps shared multiplayer worlds ticking, deterministic to the bit.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Sparks",
@@ -2972,7 +3103,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openidle",
     "description": "Sparks, the demo game of OpenIdle: strike sparks, forge embers, smelt iron and light lanterns, then ascend, go supernova and make universes across eleven levels, while feeding a beacon everyone on the server shares. Installable and playable offline.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenColumns",
@@ -2984,7 +3116,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/opencolumns",
     "description": "Engine for games about editing a newspaper under pressure, inspired by The Republia Times: lay out a front page each night while owners, governments and readers react, with the news wire optionally written by a language model. Everything is configured (TOML, GlassBox rules, event scripts) and measured edition by edition.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Columninches",
@@ -2996,7 +3129,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/columninches",
     "description": "Column Inches, a newspaper game for the browser: as night editor in the fictional country of Ardesca you choose, size and slant the front-page stories over thirty editions and three elections, balancing owner, government and readers' trust. Stories come from a hand-written archive or a language model; solo or rival papers online. Built on OpenColumns.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenCurator",
@@ -3008,7 +3142,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/opencurator",
     "description": "Engine for museum-building games: draft real open-data artworks and hang them in a floor plan of rooms where their tags combine into scores, with GlassBox rules for the long game. Configured in TOML and JSON, solo or for two to four players.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "WunderKammer",
@@ -3020,7 +3155,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/wunderkammer",
     "description": "Wunderkammer, a collecting game set in the 1740s: draft real works made before 1750 from the world's open museum collections and hang them in the five rooms of your cabinet, scoring for shared culture, age, kind, subject and material. Solo, hot-seat or online; built on OpenCurator.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Dirigente Movimento",
@@ -3032,7 +3168,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/dirigente-movimento",
     "description": "Dirigente Movimento: run the train traffic of a real station from a panel modelled on Italian relay interlockings, setting routes, giving trains their platforms and coping with delays and failures. Stations come from OpenStreetMap (Bologna, Milano, Roma, New York, Paris, Berlin, London, or any station imported live); built on OpenSignalbox.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Control Tower",
@@ -3044,7 +3181,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/control-tower",
     "description": "Control Tower: be the controller of a real airport, handling ground, tower and a simplified approach: assign stands, route aircraft along the real taxiways, space arrivals and clear take-offs and landings. Airports come from OpenStreetMap (Bologna, Fiumicino, Malpensa, Frankfurt, Charles de Gaulle, or any imported live); built on OpenTower.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Zappolino",
@@ -3056,7 +3194,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/zappolino",
     "description": "Zappolino 1325, a comic capture-the-flag game where the flag is the wooden bucket of the battle of Zappolino between Bologna and Modena: grab it and carry it home while everyone hunts the carrier. Third person, solo against the computer or online with friends; built in Godot 4 and exported to the web.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Spezieria",
@@ -3068,7 +3207,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/spezieria",
     "description": "Spezieria: run a Bolognese apothecary's shop around 1570, gathering herbs by season, buying spices from Venetian merchants and preparing remedies from the city's real antidotary for customers who describe their complaints in the words of the time. Built on OpenInn.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Binario XVI",
@@ -3080,7 +3220,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/binario-xvi",
     "description": "Binario XVI, a turn-based roguelike in Bologna Centrale's underground high-speed station, where your train's growing delay is the depth of the dungeon: get from the square to the right platform and coach before the doors close. Built on OpenRogue.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenRogue",
@@ -3092,7 +3233,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openrogue",
     "description": "Engine for browser roguelikes played against a clock: levels assembled from modules drawn in text, a world running on its own timetable, 'social combat' instead of fights, and every run reproducible from its seed and commands. Configured with TOML, GlassBox rules and event scripts, and balanced with a simulator.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenStrata",
@@ -3104,7 +3246,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openstrata",
     "description": "Engine for archaeological excavation games: a site is generated by simulating its history forward, the player digs it voxel by voxel, records it as archaeologists do (stratigraphic units, Harris matrix, dates from finds) and is scored against the true history. Exports to common Harris-matrix formats and to Strata.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "ArchaeoDig",
@@ -3116,7 +3259,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/archaeodig",
     "description": "ArchaeoDig: excavate fictional but plausible archaeological sites (a Bronze Age terramara, Etruscan Marzabotto, medieval Bologna and more) in voxels, layer by layer, and document them with stratigraphic units, plans, sections and the Harris matrix. Alone or many together on one site, in Italian or English; built on OpenStrata.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "people.ofthepast.org",
@@ -3128,7 +3272,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/avatars",
     "description": "The shared avatar-chat API behind the OHM ruler and ideas galleries, at chat.people.ofthepast.org. It fetches a person's published record from the gallery's static data, builds an in-character prompt grounded on it, and answers through an OpenAI-compatible model, returning an error rather than inventing history when no model is configured.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "OHM Index",
@@ -3140,7 +3285,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/ohm-index-front",
     "description": "The OpenHistoryMap data index at index.openhistorymap.org: a searchable catalogue of the historical datasets behind OHM. Records are curated in a shared Zotero group library, mirrored into SQLite by a FastAPI/SQLModel API (ohm-index-api) and browsed through an Angular front end; index-importers keeps one folder per dataset.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "ohm-zotero",
@@ -3152,7 +3298,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/ohm-zotero",
     "description": "A Zotero plugin for curating the OHM data index: it edits the ohm:* tags that describe each dataset in the shared Zotero library and can trigger a refresh of the index database.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "ohm-zotero-chrome",
@@ -3164,7 +3311,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/ohm-zotero-chrome",
     "description": "A Chrome extension that attaches the current page or any link as a linked-URL attachment to an existing Zotero item, used to collect sources for the OHM data index.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "OHM Tiles",
@@ -3176,7 +3324,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/tiles-api",
     "description": "The OpenHistoryMap vector-tile stack: services that serve time-filtered Mapbox Vector Tiles from PostGIS (Python, with a read-only Rust port), a LevelDB tile cache, and a CLI that packs each time partition into PMTiles on Cloudflare R2, catalogued at www.openhistorymap.org/tiles/.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "Historical Street View",
@@ -3188,7 +3337,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/ohm-hsv",
     "description": "Historical Street View: historical photographs placed on the map with location, viewing direction and date, browsed with a time slider. An Angular/MapLibre viewer (ohm-hsv) runs over a Python API (hsv-api); collections such as Bologna under the WWII bombings and the 2 August 1980 station massacre were loaded with import scripts.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "yesterdays-panoramax",
@@ -3200,7 +3350,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/yesterdays-panoramax",
     "description": "A Django app that publishes a Yesterdays historical-image archive to the Panoramax federation through a Panoramax-compatible STAC API. Released on PyPI under AGPL-3.0.",
     "kind": "libreria",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "OHM Creators",
@@ -3212,7 +3363,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/creators",
     "description": "A directory of history and archaeology video creators in which every video is indexed by the period and the places it talks about, so you can ask what has been made about a region and an era. Three CSV files and a static page on GitHub Pages at www.openhistorymap.org/creators/.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "OpenWineMap",
@@ -3224,7 +3376,8 @@ const SERVICES = [
     "repo": "https://github.com/openhistorymap/openwinemap",
     "description": "A weekly-refreshed wine atlas: wineries, vineyards and tasting rooms from OpenStreetMap plus wine regions, appellations and named crus from Wikidata. A GitHub Actions harvester writes static GeoJSON for a MapLibre page on GitHub Pages, meant for openwinemap.org.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "geocontext app",
@@ -3236,7 +3389,8 @@ const SERVICES = [
     "repo": "https://github.com/ohm-geocontext/geocontext-app",
     "description": "GeoContext Editor: a Tauri v2 + SvelteKit desktop app for creating and updating GeoContext repositories. It opens, clones or seeds a geocontext.json with its datasets and edits the datasources, layers and basemaps through forms.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "geocontext qgis",
@@ -3248,7 +3402,8 @@ const SERVICES = [
     "repo": "https://github.com/ohm-geocontext/geocontext-qgis",
     "description": "GeoContext Sync, a QGIS plugin that exports the current map view and its vector layers as geocontext.json plus GeoJSON datasets, then saves them to a folder or pushes them to a GitHub repository with the system git.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "awesome geocontext",
@@ -3260,7 +3415,8 @@ const SERVICES = [
     "repo": "https://github.com/ohm-geocontext/awesome",
     "description": "Awesome GeoContext: a curated list of the tools that produce or consume the GeoContext format and of real maps published with it, rendered as a page at geocontext.info/awesome/.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "hgtfs tracer",
@@ -3272,7 +3428,8 @@ const SERVICES = [
     "repo": "https://github.com/hgtfs/tracer",
     "description": "A web tool for drawing a historical railway network year by year: over a georeferenced period map you connect stations that are already geocoded, and each click becomes a dated edge that feeds the HGTFS pipeline. Static site at hgtfs.github.io/tracer.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "OpenEventMap",
@@ -3284,7 +3441,8 @@ const SERVICES = [
     "repo": "",
     "description": "Time-limited edits on top of OpenStreetMap for things that are not permanent, such as fair stands, road closures or pop-up markets. It captures changesets from the unmodified iD editor through an OSM 0.6-compatible FastAPI, keeps each one as an ephemeral overlay with a validity window or pushes it to OSM and reverts it later, and shows past and future states on a map with a time slider.",
     "kind": "prodotto",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "georender",
@@ -3296,7 +3454,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/georender",
     "description": "georender: the symbolic map renderer behind the FantasyMaps look. A Python service applies a named JSON ruleset to geospatial data and renders PNGs as slippy-map tiles, full bounding-box images or ad-hoc renders of POSTed GeoJSON; it is also the raster side used for VTT backdrops.",
     "kind": "strumento",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "OFM Map Canvas",
@@ -3308,7 +3467,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/ofm-map-canvas",
     "description": "OFM Map Canvas: a Foundry VTT module (v11-v13) that opens a FantasyMaps, OpenHistoryMap or OpenStreetMap viewport and turns the visible extent into a Foundry scene, generating the background image, walls, lights and tiles from the vectors served for that world.",
     "kind": "strumento",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "OFM Shared World",
@@ -3320,7 +3480,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/ofm-shared-world",
     "description": "OFM Shared World: a Foundry VTT module that lets one table see, live, the actors of other tables moving across the same OFM world. It subscribes to the geomqtt tiles covered by the scene and draws foreign positions as lightweight canvas ghosts, without creating tokens or writing to the database.",
     "kind": "strumento",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "OFM Unreal",
@@ -3332,7 +3493,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/ofm-unreal",
     "description": "OFM Unreal: an Unreal Engine plugin that builds a scene hierarchy from an Open Fantasy Maps style at runtime or in the editor, evaluating Mapbox-style filters, mapping features to actors through Blueprints and pulling live overlays from geomqtt.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "LCARS design system",
@@ -3344,7 +3506,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/lcars-core",
     "description": "A themeable LCARS (Star Trek computer interface) component library: Stylus/CSS primitives, controls, gauges and ship-navigation widgets plus a dependency-free data-binding runtime, documented in Storybook. Thin wrappers @openfantasymap/lcars-ngx (Angular signals) and @openfantasymap/lcars-react expose it to those frameworks.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "tilekit",
@@ -3356,7 +3519,8 @@ const SERVICES = [
     "repo": "",
     "description": "tilekit: the shared isometric art pipeline for the 'of a distant world' games. It stages licensed tile packs, classifies and calibrates every sprite (role, tags, ground anchors), packs atlases and MapLibre sprite sheets, and publishes them as a static artifact that any game on the FantasyMaps domains can load through a small JS client.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "hospitality-mcp",
@@ -3368,7 +3532,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/hospitality-mcp",
     "description": "Hospitality MCP: a Model Context Protocol server that lets an LLM plan a customised South Tyrol holiday - accommodation, activities, food, events, weather and suggested tours - on top of the Open Data Hub Tourism API. Built by Open Fantasy Maps as a real-world test of its pattern of turning a world's geospatial data into agent-queryable tools; docs at www.fantasymaps.org/hospitality-mcp/.",
     "kind": "strumento",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "artmap2dem",
@@ -3380,7 +3545,8 @@ const SERVICES = [
     "repo": "https://github.com/openfantasymap/artmap2dem",
     "description": "ArtMap2DEM: a Python library that turns artistic georeferenced maps (hand-drawn, painted or stylised) into plausible digital elevation models, reading colour, texture and edge cues to classify mountains, valleys, plains and water and generate terrain with natural variation.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "coordinatore",
@@ -3392,7 +3558,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/coordinatore",
     "description": "coordinatore: a rule-agnostic Telegram bot that runs the shared coordination layer of multi-table tabletop events - who is in, which faction each GM runs, scores, timed conjunction moments and the final outcome band. Each game is a YAML file (Vespri 1282, Genova 1507 and Figures of a Future Past ship with it) and one deployment hosts many concurrent sessions; it runs as a Vercel Python function with SQLite state.",
     "kind": "strumento",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "cardforge deck api",
@@ -3404,7 +3571,8 @@ const SERVICES = [
     "repo": "",
     "description": "cardforge-deck-api: a drop-in deckofcardsapi.com-compatible HTTP API for custom decks designed in CardForge. Every spreadsheet row of a CardForge project becomes a card rendered from its template to PNG and SVG, and decks can be created, shuffled and drawn with the same endpoints and JSON shapes as the original API.",
     "kind": "strumento",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "stcc dataset",
@@ -3416,7 +3584,8 @@ const SERVICES = [
     "repo": "https://github.com/tcg-schema/stcc-strategy",
     "description": "Star Trek: Captain's Chair card dataset: every card of the WizKids game as linked data mapped onto TCG-Schema Core - a vocabulary of suits, traits and properties plus a JSON-LD graph of cards, printings, sets and pools - with a browsable page at www.tcg-schema.org/stcc-strategy/.",
     "kind": "libreria",
-    "family": "Fantasy Worlds & RPG"
+    "family": "Fantasy Worlds & RPG",
+    "status": ""
   },
   {
     "name": "OpenSignalbox",
@@ -3428,7 +3597,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/opensignalbox",
     "description": "Engine for browser games set in a railway signal box, on real stations: tracks and signals from OpenStreetMap, an interlocking that keeps trains apart, timetables from open GTFS or generated, delays, disturbances, scoring and a dispatcher bot. Every shift is reproducible from its seed and commands.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenTower",
@@ -3440,7 +3610,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/opentower",
     "description": "Engine for browser games in an airport control tower, on real airports: runways, taxiways, holding points and stands from OpenStreetMap, ground separation, runway protection, wake turbulence and spacing on final, a generated day of flights, weather, scoring and a controller bot. Deterministic and replayable; the airport sibling of OpenSignalbox.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenRider",
@@ -3452,7 +3623,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openrider",
     "description": "Engine for browser games about riding a real city: street graphs from OpenStreetMap with their cycling rules, real shops and doors as order sources and destinations, an order board, an economy, computer riders, traffic, day and night, rain, and realtime multiplayer. Reproducible from a seed and an event log.",
     "kind": "libreria",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Rider",
@@ -3464,7 +3636,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/rider",
     "description": "Rider: be a delivery rider in a real city from OpenStreetMap (Monterotondo, Milano, Bologna, Roma, Paris, Berlin, New York), taking orders from real restaurants and shops to real doors without spilling the soup. Natively multiplayer, with riders racing for the same orders; built on OpenRider.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "OpenKart",
@@ -3476,7 +3649,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openkart",
     "description": "Arcade kart racer on real streets: tracks built from OpenStreetMap with the buildings, porticoes and trees around them, racers and items from plain-text game files, and a deterministic Rust engine where a race replays from its seed and inputs. First game: Pachino Grand Prix, with Capitan Pachino racing round Bologna's Sant'Orsola; includes a circuit designer.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Guerra di Corsa",
@@ -3488,7 +3662,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/guerra-di-corsa",
     "description": "Guerra di Corsa: captain a galley fleet in the corsairs' Mediterranean, 1500–1650, in 3D from the poop deck, serving the Barbary regencies, the Knights, Venice, Spain or the Pope under a licence to raid. Prizes, ransoms, crews paid in shares and winter lay-ups, on the map and world data of Le Mude.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Not As Advertised",
@@ -3500,7 +3675,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/not-as-advertised",
     "description": "Not As Advertised, a comic browser game about mobile-game ads that show a different game from the one you install: the hero who failed on purpose in the ads walks out of them to find the game he was promised. Each chapter is a real puzzle in the style of a fake ad (pull the pin, flood, draw); no ads, purchases or tracking.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Mobile Games",
@@ -3512,7 +3688,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/mobilegames",
     "description": "Tile, gem and logic puzzle games for any mobile browser: Mahjong Pairs, Jewel Mosaic, Crowns (a Queens logic puzzle), Prism Painter and Gemfall. Plain HTML, CSS and JavaScript with no build step, playable offline once loaded.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Le Mude",
@@ -3524,7 +3701,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/lilienstern",
     "description": "Le Mude: Venetian and Genoese sea trade from about 1400 to 1509 on a portolan chart, a Lilienstern game: bid at Venice's incanto for the state galleys, load spices and cloth, insure cargoes and keep agents in the ports through a dated history. In English and Italian, solo or multiplayer in the browser.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "SHIC Adventures",
@@ -3536,7 +3714,8 @@ const SERVICES = [
     "repo": "https://github.com/JustPlayBo/shic-adventures",
     "description": "Public archive of fan-made adventures for the board game Sherlock Holmes – Consulting Detective, in any language and cross-linked as translations. Hugo renders a Victorian-themed catalogue and the JSON the Sherlock companion app reads.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "Board Game Collection",
@@ -3548,7 +3727,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/games",
     "description": "A personal board game collection, synced daily from BoardGameGeek and shown as a Kallax shelf with box art: search by title, designer or mechanic, and filter by players, time and weight.",
     "kind": "prodotto",
-    "family": "Games"
+    "family": "Games",
+    "status": ""
   },
   {
     "name": "organigram",
@@ -3560,7 +3740,8 @@ const SERVICES = [
     "repo": "",
     "description": "Temporal, provenance-first explorer of who runs the listed companies of the S&P 500, FTSE 100 and FTSE MIB: boards, executives, ownership and financials reconstructed from regulatory filings (SEC, Companies House, CONSOB) into an RDF graph typed to its own ogm: ontology through OntoRAG. A static explorer renders the graph with live share prices from a Cloudflare Worker proxy, and news about the tracked people and companies comes from Newsroom.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "openb.in",
@@ -3572,7 +3753,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/openbin",
     "description": "Open, anonymous pastebin with git as the backend: a static GitHub Pages front, a tiny Cloudflare Worker commit broker (Turnstile check, salted-IP rate limit, commit through a GitHub App) and a separate public store repo, so every paste is a public, versioned, forkable commit read from GitHub's raw CDN. No database, no account, and stored data cannot be tied to a person.",
     "kind": "prodotto",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "ontorag catalog",
@@ -3584,7 +3766,8 @@ const SERVICES = [
     "repo": "https://github.com/ontorag/onto-mcp",
     "description": "Catalog of the baseline ontologies OntoRAG pipelines align to before inducing anything new (rpg-schema, schema.org, FOAF, Dublin Core, Forged in the Dark, CBR+PNK, GUMSHOE), served from one FastAPI app as a REST API and as an MCP server. Deployed on Vercel at mcp.rpg-schema.org and mcp.tcg-schema.org.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "OntoRAG vocab",
@@ -3596,7 +3779,8 @@ const SERVICES = [
     "repo": "https://github.com/ontorag/vocab",
     "description": "The OntoRAG build vocabulary (orag:) and dataset format: an RDF vocabulary for what a pipeline produces and how (datasets, schema cards, ontologies, instance graphs, indexes, build runs, alignment and governance status) plus JSON Schemas for a published dataset's manifest, chunks, embeddings and entities. Documented at ontorag.org/vocab.",
     "kind": "libreria",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "OntoRAG provenance",
@@ -3608,7 +3792,8 @@ const SERVICES = [
     "repo": "https://github.com/ontorag/provenance",
     "description": "OntoRAG Provenance and Citation Ontology (orp:): a thin profile over PROV-O, Web Annotation, VoID, Dublin Core and CiTO to trace knowledge-graph resources to the exact passage of the source they came from, cite them precisely and compose graphs one source at a time. Documented at ontorag.org/provenance.",
     "kind": "libreria",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "wiki-mcp",
@@ -3620,7 +3805,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/wiki-mcp",
     "description": "Simple MCP server that talks to Wikipedia or any self-hosted MediaWiki through the Action API: full-text search, page summaries and full text, outgoing links, random pages and site info, with optional bot-password login for protected wikis.",
     "kind": "strumento",
-    "family": "Knowledge & AI"
+    "family": "Knowledge & AI",
+    "status": ""
   },
   {
     "name": "gestalt-excel",
@@ -3632,7 +3818,8 @@ const SERVICES = [
     "repo": "https://github.com/GestaltBI/gestalt-excel",
     "description": "Excel Office add-in that infers a GestaltBI configuration from the active worksheet and downloads it as a six-file zip (structure, processing, modes, mapping, labels, data), ready for gestaltbi-core or the config editor.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "gestalt-gsheets",
@@ -3644,7 +3831,8 @@ const SERVICES = [
     "repo": "https://github.com/GestaltBI/gestalt-gsheets",
     "description": "Google Sheets add-on that infers a GestaltBI configuration from the active sheet and downloads it as a six-file zip, ready for gestaltbi-core or the config editor.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "Hugo Studio Plugins",
@@ -3656,7 +3844,8 @@ const SERVICES = [
     "repo": "https://github.com/hugo-tools/hugo-studio-plugins",
     "description": "The community plugin marketplace for Hugo Studio. It is itself a Hugo site, so adding a plugin means adding a content page, and the build publishes both the browsable catalogue and the feed that Hugo Studio reads.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "wp2static",
@@ -3668,7 +3857,8 @@ const SERVICES = [
     "repo": "https://github.com/hugo-tools/wp2static",
     "description": "Converts a WordPress MySQL dump into a Hugo or Jekyll site tree without running MySQL: it streams the .sql file, reads posts, pages, terms, options and gallery tables, and emits one Markdown file per post with front matter, so any CI can build the static site.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "hugo-cdn",
@@ -3680,7 +3870,8 @@ const SERVICES = [
     "repo": "https://github.com/hugo-tools/hugo-cdn",
     "description": "A Hugo template that turns a content tree into a static CDN catalogue: every collection and asset gets a JSON descriptor next to its HTML page, plus a root manifest and a .well-known entry point. Deploys to GitHub Pages or Netlify with no server.",
     "kind": "libreria",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "hugo-ckan",
@@ -3692,7 +3883,8 @@ const SERVICES = [
     "repo": "https://github.com/hugo-tools/hugo-ckan",
     "description": "Renders any CKAN open-data portal as a static website: a Python harvester snapshots the portal's metadata through the CKAN Action API, and Hugo builds the full browsing UI plus read-only JSON endpoints. No Python, PostgreSQL or Solr at request time.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
   },
   {
     "name": "django-ninja-spatial",
@@ -3704,7 +3896,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/django-ninja-spatial",
     "description": "GeoJSON and Mapbox Vector Tile serialization for django-ninja APIs built on GeoDjango: register geometry fields once and models come out as GeoJSON features, feature collections or MVT tiles.",
     "kind": "libreria",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "DEM Drawer",
@@ -3716,7 +3909,8 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/dem-drawer",
     "description": "A browser-based editor for digital elevation models: paint and sculpt terrain with brushes, noise and control-point interpolation over a basemap, preview it in 3D with hillshade, and export GeoTIFF (Int16) or grayscale PNG heightmaps. Vite + MapLibre + geotiff.js.",
     "kind": "strumento",
-    "family": "Maps & History"
+    "family": "Maps & History",
+    "status": ""
   },
   {
     "name": "deploykit",
@@ -3728,7 +3922,1542 @@ const SERVICES = [
     "repo": "https://github.com/sirmmo/deploykit",
     "description": "A CLI (holoprogram, also run as 'holo p') that deploys a multi-service project to cloud platforms such as Netlify and Vercel from one deployment.json: validate, plan with --dry-run, deploy per service, and list or check deployments.",
     "kind": "strumento",
-    "family": "Dev & Infrastructure"
+    "family": "Dev & Infrastructure",
+    "status": ""
+  },
+  {
+    "name": "Urban Fabric",
+    "type": "webapp",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/UF3",
+    "description": "Urban Fabric (2010) and its 3.0 rewrite (2014): a Django platform for describing a city's fabric as linked places and layers. An early ancestor of the OHM idea of a city through time.",
+    "kind": "prodotto",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "GeoDj",
+    "type": "webapp",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/GeoDj",
+    "description": "A Django-based GeoServer for shapefiles (2011): upload a shapefile, get it served as a map layer.",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "GeoDulwich",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/GeoDulwich",
+    "description": "A GeoGit clone built on dulwich (2011): versioning geographic data with git semantics, the same idea gitsheet and the git-backed maps pick up today.",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "OsmApp",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/OsmApp",
+    "description": "A framework for building vertical apps on OpenStreetMap data (2014), the pattern the of*-map verticals follow today.",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "TPER open data tools",
+    "type": "tool",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/TPER2GTFS",
+    "description": "Converters for Bologna's TPER bus open data: TPER web service to GTFS, and a cleaner for importing TPER stops into OpenStreetMap (2014-2015). Predecessor of hgtfs.",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "geojson_rer",
+    "type": "dataset",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/geojson_rer",
+    "description": "GeoJSON of Emilia-Romagna's administrative units from ISTAT (2015).",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "ckanext-rer",
+    "type": "library",
+    "subtype": "ckan",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/ckanext-rer",
+    "description": "A CKAN extension for Regione Emilia-Romagna's open data portal (2016).",
+    "kind": "libreria",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "wp_mapper / maplet",
+    "type": "library",
+    "subtype": "wordpress",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/maplet",
+    "description": "WordPress plugins that put posts on a Leaflet map (2015-2016); mn-map-wp continued them.",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "geoblog",
+    "type": "tutorial",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/geoblog",
+    "description": "A geo-enabled blog written for the Django GIS workshop at GeoPython 2016.",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "open3words",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/open3words",
+    "description": "An openly licensed reimplementation of the what3words API (2017): three words for every 3 m square.",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "mapform",
+    "type": "library",
+    "subtype": "javascript",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/mapform",
+    "description": "Forms whose answers are drawn on a map (2018).",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "ISPRA map demo",
+    "type": "webapp",
+    "subtype": "openlayers",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/ispra_map",
+    "description": "Map demos built for ISPRA with OpenLayers 4 (2018).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "react-redux-boundless",
+    "type": "tutorial",
+    "subtype": "react",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/react-redux-boundless",
+    "description": "React, Redux and Boundless SDK: material for a GFOSS.it workshop (2018).",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "Mapstore2 dev env",
+    "type": "tool",
+    "subtype": "docker",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/Mapstore2-VSCode",
+    "description": "A ready-made MapStore2 development setup with VS Code in Docker (2021).",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "MUDraw",
+    "type": "library",
+    "subtype": "javascript",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/Leaflet.MUDraw",
+    "description": "Multi-user drawing for Leaflet Draw and Mapbox GL Draw, with a sync server (2022). Repos created but never filled; the idea fits GeoMQTT.",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "ohm-digitizer",
+    "type": "webapp",
+    "subtype": "angular",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/ohm-digitizer",
+    "description": "An OHM tool for digitizing historical maps into dated vector features (2022).",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "gitsheet",
+    "type": "library",
+    "subtype": "typescript",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/gitsheet",
+    "description": "Tabular data kept in git and edited like a spreadsheet (2022), the git-as-backend idea behind the cloud-first maps.",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "Public History Toolkit",
+    "type": "webapp",
+    "subtype": "typescript",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/ph-toolkit",
+    "description": "Public History Toolkit (2021): components for telling local history on a map, with events and timelines.",
+    "kind": "prodotto",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "OHM infrastructure 2018-2021",
+    "type": "infra",
+    "subtype": "docker",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/ohm-stacks",
+    "description": "The first OHM platform's Docker stacks, IaC and raw files (2018-2021), superseded by the current deploys.",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "OHM importer",
+    "type": "webapp",
+    "subtype": "docker",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/ohm-importer-front",
+    "description": "The 2021 import pipeline for OHM: a web front end, an API and Docker images that load datasets into the map.",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "archiscrape",
+    "type": "tool",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/archiscrape",
+    "description": "Scrapers for the Archiginnasio library in Bologna (2018).",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "ARDB",
+    "type": "webapp",
+    "subtype": "angular",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/ardb-front",
+    "description": "Archaeological Research Database (2018): a front end for recording excavation research. Archaeo Pro covers the same ground today.",
+    "kind": "prodotto",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "unity-bologna",
+    "type": "dataset",
+    "subtype": "unity",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/unity-bologna",
+    "description": "Unity packages built from Bologna's open data, for 3D scenes of the city (2018).",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "OHM Mapwarper",
+    "type": "infra",
+    "subtype": "docker",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/mapwarper-stack",
+    "description": "A Mapwarper deployment for georeferencing historical maps (2018).",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "tyler / tiffany",
+    "type": "tool",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "OpenHistoryMap",
+    "uses": "",
+    "repo": "https://github.com/openhistorymap/tyler",
+    "description": "GeoTIFF pyramid generators and tile servers (2014-2015), the raster-prep step OFM and OHM still need.",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "Scriptorivm",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "Scriptorivm",
+    "uses": "",
+    "repo": "https://github.com/scriptorivm/inscriptiones",
+    "description": "Scriptorivm: Latin inscriptions on a map, with GeoJSON and shapefiles of Pompeii's buildings (2015-2021).",
+    "kind": "prodotto",
+    "family": "Maps & History",
+    "status": "da rivedere"
+  },
+  {
+    "name": "detower",
+    "type": "webapp",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "detower",
+    "uses": "",
+    "repo": "https://github.com/detower",
+    "description": "detower (2012-2013): a suite for tabletop RPGs, with a d20 rules manager, campaign rulesets (Cato), adventure and world-map managers, map generation and an XMPP dice tower. The ancestor of RPG-Schema and FantasyMaps.",
+    "kind": "prodotto",
+    "family": "Fantasy Worlds & RPG",
+    "status": "da rivedere"
+  },
+  {
+    "name": "DanDyCompanion",
+    "type": "app",
+    "subtype": "windows phone",
+    "package": "",
+    "ecosystem": "detower",
+    "uses": "",
+    "repo": "https://github.com/detower/DanDyCompanion",
+    "description": "A mobile companion that keeps a party's characters at hand (2012), the job charsheet does now.",
+    "kind": "prodotto",
+    "family": "Fantasy Worlds & RPG",
+    "status": "antichità"
+  },
+  {
+    "name": "CityOnFire",
+    "type": "webapp",
+    "subtype": "angular",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/cityonfire",
+    "description": "An Angular and Firebase web app (2018).",
+    "kind": "prodotto",
+    "family": "Games",
+    "status": "antichità"
+  },
+  {
+    "name": "mongo-rdf-graph",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/mongo-rdf-graph",
+    "description": "An RDF graph store on MongoDB (2011).",
+    "kind": "libreria",
+    "family": "Knowledge & AI",
+    "status": "da rivedere"
+  },
+  {
+    "name": "rdfscript",
+    "type": "library",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/rdfscript",
+    "description": "An RDF-based scripting language (2013).",
+    "kind": "libreria",
+    "family": "Knowledge & AI",
+    "status": "da rivedere"
+  },
+  {
+    "name": "SparqlProxy / rabdomant",
+    "type": "tool",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/SparqlProxy",
+    "description": "SPARQL helpers (2014): a proxy that returns SPARQL results as CSV, and a SQL wrapper over SPARQL endpoints.",
+    "kind": "strumento",
+    "family": "Knowledge & AI",
+    "status": "da rivedere"
+  },
+  {
+    "name": "Onder",
+    "type": "tool",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/Onder",
+    "description": "\"The doctor of ontologies\" (2015): checks and repairs ontologies. OntoRAG does this work today.",
+    "kind": "strumento",
+    "family": "Knowledge & AI",
+    "status": "da rivedere"
+  },
+  {
+    "name": "MDX-rply",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/MDX-rply",
+    "description": "An interpreter for the MDX OLAP query language in Python, built on rply (2013).",
+    "kind": "libreria",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "meta-metrics",
+    "type": "tool",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/meta-metrics",
+    "description": "A meta-metrics system for measuring what a project's metrics measure (2013).",
+    "kind": "strumento",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "RequestTracker",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/RequestTracker",
+    "description": "A FOIA request tracker measuring how long public bodies take to answer (2013).",
+    "kind": "prodotto",
+    "family": "Knowledge & AI",
+    "status": "da rivedere"
+  },
+  {
+    "name": "augusto",
+    "type": "library",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/augusto",
+    "description": "A Django app for the data of Augusto, Italy's Gazzetta Ufficiale (2013). Organigram's legal-source feeds could start from here.",
+    "kind": "libreria",
+    "family": "Knowledge & AI",
+    "status": "da rivedere"
+  },
+  {
+    "name": "VivaCity",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "CitizenNerd",
+    "uses": "",
+    "repo": "https://github.com/citizennerd/VivaCity",
+    "description": "VivaCity (2012): a platform for integrating civic open data, with NerdRefine, its OpenRefine extension.",
+    "kind": "prodotto",
+    "family": "Knowledge & AI",
+    "status": "da rivedere"
+  },
+  {
+    "name": "smps",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "CitizenNerd",
+    "uses": "",
+    "repo": "https://github.com/citizennerd/smps",
+    "description": "\"S**t my politician says\" (2012): a civic-tech archive of politicians' statements.",
+    "kind": "prodotto",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "ArtMap",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "CitizenNerd",
+    "uses": "",
+    "repo": "https://github.com/citizennerd/ArtMap",
+    "description": "ArtMap (2012), the first map of public art. OpenArtMap and artmap2dem continue it.",
+    "kind": "prodotto",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "Society-Webfont",
+    "type": "library",
+    "subtype": "font",
+    "package": "",
+    "ecosystem": "CitizenNerd",
+    "uses": "",
+    "repo": "https://github.com/citizennerd/Society-Webfont",
+    "description": "An icon webfont for socially aware web apps (2012).",
+    "kind": "libreria",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "dev4gov",
+    "type": "website",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "CitizenNerd",
+    "uses": "",
+    "repo": "https://github.com/citizennerd/dev4gov.org",
+    "description": "dev4gov.org (2013-2015), a site for developers working with government.",
+    "kind": "prodotto",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "databoulder",
+    "type": "tutorial",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/databoulder",
+    "description": "Exercises in extracting and scraping data, for data journalism training (2013).",
+    "kind": "strumento",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "csvcon / sharknado / squalo",
+    "type": "tool",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/squalo",
+    "description": "Tabular-data tools (2013-2017): a CSV aggregator, a table joiner, and squalo, which serves an API over SQLite databases dropped into a folder.",
+    "kind": "strumento",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "PlinPlin",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/PlinPlin",
+    "description": "A Linda tuple-space server with Python bindings (2014). openapi-gateway's TuplespaceDispatcher revisits the idea.",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "da rivedere"
+  },
+  {
+    "name": "dataporn",
+    "type": "website",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/dataporn",
+    "description": "A collection of striking data visualizations (2016).",
+    "kind": "prodotto",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "interrogator",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/interrogator",
+    "description": "A \"which XXX are you\" quiz engine (2017).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "django-panel",
+    "type": "library",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/django-panel",
+    "description": "A Django web panel (2010).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "django-planets",
+    "type": "library",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/django-planets",
+    "description": "Several \"planets\" (sites) inside one Django project (2010).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "Key-ness",
+    "type": "webapp",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "keynes-foss",
+    "uses": "",
+    "repo": "https://github.com/keynes-foss/key-ness",
+    "description": "A school management system for the Keynes high school: VLE, SCORM viewer, timetables (2010-2011).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "Keynes InEx",
+    "type": "website",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "keynes-foss",
+    "uses": "",
+    "repo": "https://github.com/keynes-foss/InEx",
+    "description": "\"Eccellenza Informatica\" for the Keynes school (2013).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "Keynes ipertesti",
+    "type": "website",
+    "subtype": "html",
+    "package": "",
+    "ecosystem": "keynes-foss",
+    "uses": "",
+    "repo": "https://github.com/keynes-foss/ipertesti",
+    "description": "Students' hypertexts published for the Keynes school (2021).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "django-tracker",
+    "type": "webapp",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/django-tracker",
+    "description": "A tracking app over a Jabber pubsub server (2011), the GeoMQTT idea over XMPP.",
+    "kind": "strumento",
+    "family": "Maps & History",
+    "status": "antichità"
+  },
+  {
+    "name": "Android-ClassContentProvider",
+    "type": "library",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/Android-ClassContentProvider",
+    "description": "A reflection-based Android ContentProvider (2011).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "PressEnter",
+    "type": "app",
+    "subtype": ".net",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/PressEnterFull",
+    "description": "A .NET presentation and animation tool (2012).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "dj-tasty-backbone",
+    "type": "library",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/dj-tasty-backbone",
+    "description": "Proof of concept of Django + Tastypie + Backbone (2012).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "tastypie model generators",
+    "type": "library",
+    "subtype": "javascript",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/backbone-tastypie-modelgenerator",
+    "description": "Generate Backbone and Android models from a Tastypie schema (2013).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "Qalc",
+    "type": "webapp",
+    "subtype": "java",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/Qalc",
+    "description": "A Play! framework experiment (2012).",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "WiFiGuest",
+    "type": "webapp",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/WiFiGuest",
+    "description": "Captive-portal infrastructure in Django (2012).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "WiFiShare 2014",
+    "type": "app",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "WiFiShare",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/WiFiShare-Server",
+    "description": "The 2013-2014 WiFiShare: a server plus Android and Windows Phone clients. The current wifi share is its successor.",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "CMB",
+    "type": "app",
+    "subtype": ".net",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/CMB",
+    "description": "A Windows Phone app in C# (2012).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "VacationER",
+    "type": "app",
+    "subtype": ".net",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/VacationER",
+    "description": "VacationER, a C# app for managing holidays (2012).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "Signage Studio",
+    "type": "app",
+    "subtype": ".net",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/SignageStudioAgent",
+    "description": "Digital signage: a C# agent on the screens and a Python studio (2012).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "LocaChat",
+    "type": "app",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/LocaChat",
+    "description": "Location-based chat for Android (2012).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "bpgen",
+    "type": "tool",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/bpgen",
+    "description": "A business plan generator (2013).",
+    "kind": "strumento",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "Django-Multicorn-Cache",
+    "type": "library",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/Django-Multicorn-Cache",
+    "description": "A Django cache plugin backed by Multicorn (2013).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "SWPatterns.com",
+    "type": "website",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/SWPatterns.com",
+    "description": "swpatterns.com (2013), the first software-patterns site. SoftwarePatterns continues it.",
+    "kind": "prodotto",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "djparty",
+    "type": "webapp",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/djparty",
+    "description": "A political party manager: members, sections, events (2013-2015).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "BitItUp",
+    "type": "app",
+    "subtype": ".net",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/BitItUp-client",
+    "description": "Backups over BitTorrent, client side (2013).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "dj-portfolio",
+    "type": "library",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/dj-portfolio",
+    "description": "A Django portfolio app (2013).",
+    "kind": "libreria",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "knowteam",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/knowteam",
+    "description": "The base of knowteam (2013): who knows what in a team.",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "url.is",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/url.is",
+    "description": "A URL shortener (2013).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "MMo Network",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "MMo Network",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/mmonet",
+    "description": "Network inventory and monitoring (2013), with its modules: poller, dashboard, configurator, messaging, inventory.",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "Vertigo",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/Vertigo",
+    "description": "A manager for vertical social networks (2013).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "Android-OsCar",
+    "type": "app",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/Android-OsCar",
+    "description": "Open Source Car Tracker: an app and web platform that tracks a car with its sensors (2013).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "dj-cream",
+    "type": "webapp",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/dj-cream",
+    "description": "A Django CRM with pluggable features (2013).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "AQRestLib",
+    "type": "library",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/AQRestLib",
+    "description": "A REST library for Android built on Android Query (2014).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "kraft-ai",
+    "type": "library",
+    "subtype": "javascript",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/kraft-ai",
+    "description": "A JavaScript AI experiment (2014).",
+    "kind": "libreria",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "ColDb",
+    "type": "library",
+    "subtype": "java",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/ColDb",
+    "description": "A simple ORM for MapDB (2014).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "CampaignTracker",
+    "type": "app",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/CampaignTracker",
+    "description": "An Android campaign tracker for the PD (2014).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "MetaBack",
+    "type": "library",
+    "subtype": ".net",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/MetaBack",
+    "description": "A C# library (2014).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "NfcCarBroker",
+    "type": "app",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/NfcCarBroker",
+    "description": "Switch the phone into car mode with an NFC tag (2014).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "WishList",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/WishList",
+    "description": "A wishlist web app (2014).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "ASOC",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/ASOC",
+    "description": "Code for the ASOC platform, A Scuola di OpenCoesione (2014).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "PersistRetrofit",
+    "type": "library",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/PersistRetrofit",
+    "description": "Persist Retrofit queries into SQLite on Android (2015).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "contestant",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/contestant",
+    "description": "A contest manager (2015).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "mmo-automation",
+    "type": "tool",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/mmo-automation",
+    "description": "Automation tools for ingmmo (2015).",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "Riviera",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "MMo-IT",
+    "uses": "",
+    "repo": "https://github.com/MMo-IT/riviera-quests",
+    "description": "Questionnaires built for Riviera (2015).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "apps.mmo.it",
+    "type": "website",
+    "subtype": "html",
+    "package": "",
+    "ecosystem": "MMo-IT",
+    "uses": "",
+    "repo": "https://github.com/MMo-IT/apps-mmo-it",
+    "description": "The apps.mmo.it website (2015).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "ShopList",
+    "type": "app",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/ShopList",
+    "description": "A shopping list app (2015).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "newswatch",
+    "type": "tool",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/newswatch",
+    "description": "Watch news sources for topics (2015). Newsroom does this today.",
+    "kind": "strumento",
+    "family": "Knowledge & AI",
+    "status": "antichità"
+  },
+  {
+    "name": "redir",
+    "type": "tool",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/redir",
+    "description": "A simple redirector \"for wrong decisions\" (2015).",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "cookie.tools",
+    "type": "website",
+    "subtype": "html",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/cookie-tools",
+    "description": "cookie.tools and its wiki: tools and documentation for the EU cookie law (2015).",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "Paninator",
+    "type": "webapp",
+    "subtype": "typescript",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/paninator",
+    "description": "Paninator: collect and swap Panini stickers, with a scraper for the albums (2015-2018).",
+    "kind": "prodotto",
+    "family": "Games",
+    "status": "antichità"
+  },
+  {
+    "name": "umarells.org",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/umarells.org",
+    "description": "A civic platform for Bologna (2015): city issue reports, a forum and open data.",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "swag-dj",
+    "type": "library",
+    "subtype": "django",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/swag-dj",
+    "description": "Swagger for Django \"in a decent way\" (2016).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "DRF + Angular 2 toolkit",
+    "type": "library",
+    "subtype": "angular",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/djangorestframework-angular2",
+    "description": "Django REST Framework connectors and components for Angular 2 (2016): drfang2, drfmeta, crud-ng2, leafang2.",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "sacer",
+    "type": "tool",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/sacer",
+    "description": "The sacer command-line utility (2016).",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "angular-webdav",
+    "type": "library",
+    "subtype": "angular",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/angular-webdav",
+    "description": "An Angular service for the WebDAV protocol (2017).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "mn-map",
+    "type": "library",
+    "subtype": "angular",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/modalnodes/mn-map",
+    "description": "Modal Nodes' map components for Angular, Leaflet and WebGL (2016-2017).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "mn-auth",
+    "type": "library",
+    "subtype": "angular",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/modalnodes/mn-auth",
+    "description": "Modal Nodes' authentication module (2017).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "mn-pivottable",
+    "type": "library",
+    "subtype": "angular",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/modalnodes/mn-pivottable",
+    "description": "An Angular 4 wrapper for PivotTable.js (2017).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "Modal Nodes storage",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/mn-filemanager",
+    "description": "Modal Nodes storage helpers (2016-2022): a REST API over MinIO/S3, direct uploads for Django and Angular, a MinIO configurator for WordPress, and a JSON storage API.",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "mn-toolkit",
+    "type": "library",
+    "subtype": "android",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/mn-toolkit",
+    "description": "An Android library for structured workflows (2017).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "mn-printer",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/mn-printer",
+    "description": "Render documents from JSON templates (2022).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "coldrop",
+    "type": "webapp",
+    "subtype": "javascript",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/modalnodes/coldrop",
+    "description": "A boiler manager (2017).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "tradulive",
+    "type": "webapp",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/modalnodes/tradulive-api",
+    "description": "Backend of tradulive, live translation (2018).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "mn-jq-slide",
+    "type": "library",
+    "subtype": "jquery",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/modalnodes/mn-jq-slide",
+    "description": "A simple jQuery slider (2017).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "wp_template",
+    "type": "infra",
+    "subtype": "wordpress",
+    "package": "",
+    "ecosystem": "Modal Nodes",
+    "uses": "",
+    "repo": "https://github.com/modalnodes/wp_template",
+    "description": "A WordPress template stack (2020).",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "pyportainer",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/pyportainer",
+    "description": "A Python library for the Portainer API (2018).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "ahabclient",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/ahabclient",
+    "description": "The ahab Docker client (2018).",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "nginx images",
+    "type": "infra",
+    "subtype": "docker",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/nginx-optimized",
+    "description": "Docker images: an optimized NGINX, an NGINX proxy-pass, and ejabberd behind Traefik (2019-2021).",
+    "kind": "strumento",
+    "family": "Dev & Infrastructure",
+    "status": "antichità"
+  },
+  {
+    "name": "py-opa",
+    "type": "library",
+    "subtype": "python",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/py-opa",
+    "description": "A Python client for Open Policy Agent (2022). holodocker's policy checks are the same need.",
+    "kind": "libreria",
+    "family": "Dev & Infrastructure",
+    "status": "da rivedere"
+  },
+  {
+    "name": "70 anni FDU",
+    "type": "website",
+    "subtype": "php",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/70annifdu",
+    "description": "A WordPress site for a 70th anniversary (2017), committed with its database dump.",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "federicaiannicelli.com",
+    "type": "website",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/federicaiannicelli.com",
+    "description": "A portfolio site built for a client (2017).",
+    "kind": "prodotto",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "CityOpenSource WordPress plugin",
+    "type": "library",
+    "subtype": "wordpress",
+    "package": "",
+    "ecosystem": "CityOpenSource",
+    "uses": "",
+    "repo": "https://github.com/CityOpenSource/cityos-wp",
+    "description": "The CityOpenSource plugin for WordPress (2016), before the current cityopensource platform.",
+    "kind": "libreria",
+    "family": "Clients",
+    "status": "antichità"
+  },
+  {
+    "name": "ingmmo website 2018",
+    "type": "website",
+    "subtype": "html",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/ingmmo.com",
+    "description": "The ingmmo.com site as it was in 2016-2018.",
+    "kind": "prodotto",
+    "family": "Apps & SaaS",
+    "status": "antichità"
+  },
+  {
+    "name": "passante nord",
+    "type": "dataset",
+    "subtype": "",
+    "package": "",
+    "ecosystem": "sirmmo",
+    "uses": "",
+    "repo": "https://github.com/sirmmo/passante_nord",
+    "description": "GeoJSON of Bologna's Passante Nord motorway project: the route, its buffer, junctions and areas of interest (2015).",
+    "kind": "libreria",
+    "family": "Maps & History",
+    "status": "antichità"
   }
 ];
 const MAPS = [
@@ -4027,10 +5756,29 @@ const state = { q: "", fam: null, eco: null, attn: false, type: null, featured: 
 let DATA = enrich(PROJECTS, typeof SERVICES !== "undefined" ? SERVICES : [],
                   typeof MAPS !== "undefined" ? MAPS : []);
 const ECO_LABEL = e => e || "Other";
+
+/* The Antiquities tab lists the catalog's old repos (`stato` = da rivedere /
+   antichità). They have no deployed row, so they are shaped here like one,
+   which lets matches() and the chips treat both lists alike. */
+let SVCS = typeof SERVICES !== "undefined" ? SERVICES : [];
+let ARCH_CACHE = null;
+const ARCH = () => state.kind === "archive";
+function archItems() {
+  if (ARCH_CACHE && ARCH_CACHE.src === SVCS) return ARCH_CACHE.items;
+  const items = SVCS.filter(s => s.name && eraOf(s) !== "current").map(s => ({
+    name: s.name, domain: "", service: s.name, ecosystem: s.ecosystem || "", ecosystems: splitList(s.ecosystem),
+    be: "", fe: "", others: "", forward: "", description: s.description || "",
+    types: splitList(s.type), subtypes: splitList(s.subtype), uses: splitList(s.uses),
+    packages: [], repos: s.repo ? [s.repo] : [], maps: [], attention: "", featured: "",
+    kind: kindOf(s), family: s.family || OTHER_FAMILY, era: eraOf(s) }));
+  ARCH_CACHE = { src: SVCS, items };
+  return items;
+}
+const ARCH_SVG = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="1.5" width="10" height="3" rx=".8"/><path d="M2 4.5v5.2c0 .5.3.8.8.8h6.4c.5 0 .8-.3.8-.8V4.5M4.6 6.8h2.8"/></svg>`;
 const GRAPH_SVG = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.6 5.9 11 3.4M4.7 8.3l6.1 3.6M13 5.5v4.6"/><circle cx="3" cy="7.4" r="2.1" fill="currentColor" stroke="none"/><circle cx="12.6" cy="3" r="1.7" fill="currentColor" stroke="none"/><circle cx="12.6" cy="12.6" r="1.7" fill="currentColor" stroke="none"/></svg>`;
 
 function matches(p) {
-  if (state.kind !== null && p.kind !== state.kind) return false;
+  if (state.kind !== null && state.kind !== "archive" && p.kind !== state.kind) return false;
   if (state.featured && !isFeat(p)) return false;
   if (state.fam !== null && p.family !== state.fam) return false;
   if (state.attn && p.attention.toLowerCase() !== "nok") return false;
@@ -4053,6 +5801,7 @@ function renderKinds() {
   const saved = state.kind;
   state.kind = null;
   const pool = DATA.filter(matches);
+  const arch = archItems().filter(matches).length;
   state.kind = saved;
   const n = k => pool.filter(p => p.kind === k).length;
   const ALL_SVG = `<svg width="12" height="12" viewBox="0 0 12 12"><circle cx="3" cy="3" r="2.2" fill="var(--k-product)"/><rect x="7" y="1" width="4.2" height="4.2" rx="1.1" fill="var(--k-tool)"/><path d="M6 6.6 8.3 7.9v2.6L6 11.8 3.7 10.5V7.9z" fill="var(--k-library)"/></svg>`;
@@ -4063,7 +5812,8 @@ function renderKinds() {
     </div>`;
   const el = document.getElementById("kindTabs");
   el.innerHTML = tab("all", "All", "everything deployed", pool.length, ALL_SVG) +
-    KINDS.map(k => tab(k, KIND_PLURAL[k], KIND_BLURB[k], n(k), KIND_SVG[k])).join("");
+    KINDS.map(k => tab(k, KIND_PLURAL[k], KIND_BLURB[k], n(k), KIND_SVG[k])).join("") +
+    (archItems().length ? tab("archive", "Antiquities", "old repos: to revisit, or kept as history", arch, ARCH_SVG) : "");
   el.querySelectorAll(".ktab").forEach(t => {
     const go = () => { state.kind = t.dataset.kind === "all" ? null : t.dataset.kind; syncURL(); render(); };
     t.addEventListener("click", go);
@@ -4079,15 +5829,16 @@ function syncURL() {
 }
 
 function renderChips() {
+  const SRC = ARCH() ? archItems() : DATA;
   // ----- family + featured + attention row -----
   const fCounts = {};
-  DATA.forEach(p => { fCounts[p.family] = (fCounts[p.family] || 0) + 1; });
+  SRC.forEach(p => { fCounts[p.family] = (fCounts[p.family] || 0) + 1; });
   const fams = Object.keys(fCounts).sort(famSort);
-  const nok = DATA.filter(p => p.attention.toLowerCase() === "nok").length;
-  const feat = DATA.filter(isFeat).length;
+  const nok = SRC.filter(p => p.attention.toLowerCase() === "nok").length;
+  const feat = SRC.filter(isFeat).length;
   const el = document.getElementById("chips");
   const allOn = state.fam === null && state.eco === null && !state.attn && !state.featured;
-  let html = `<div class="chip ${allOn ? "on" : ""}" data-all="1">All <span class="n">${DATA.length}</span></div>`;
+  let html = `<div class="chip ${allOn ? "on" : ""}" data-all="1">All <span class="n">${SRC.length}</span></div>`;
   if (feat) html += `<div class="chip star ${state.featured ? "on" : ""}" data-feat="1">★ Featured <span class="n">${feat}</span></div>`;
   fams.forEach(f => {
     html += `<div class="chip fam ${state.fam === f ? "on" : ""}" data-fam="${ESC(f)}" style="--fc:${famColor(f, 66)};--fb:${famColor(f, 42, .9)}">
@@ -4109,7 +5860,7 @@ function renderChips() {
   if (state.fam === null) { ecEl.innerHTML = ""; }
   else {
     const counts = {};
-    DATA.filter(p => p.family === state.fam).forEach(p => { const k = p.ecosystem || ""; counts[k] = (counts[k] || 0) + 1; });
+    SRC.filter(p => p.family === state.fam).forEach(p => { const k = p.ecosystem || ""; counts[k] = (counts[k] || 0) + 1; });
     const ecos = Object.keys(counts).sort((a, b) => (a.toLowerCase() || "zzz").localeCompare(b.toLowerCase() || "zzz"));
     ecEl.innerHTML = `<span class="flabel">Ecosystem</span>` + ecos.map(e =>
       `<div class="chip kind ${state.eco === e ? "on" : ""}" data-eco="${ESC(e)}">${ESC(ECO_LABEL(e))} <span class="n">${counts[e]}</span></div>`).join("");
@@ -4121,7 +5872,7 @@ function renderChips() {
 
   // ----- service-type row (from the catalog sheet) -----
   const tCounts = {};
-  DATA.forEach(p => p.types.forEach(t => { tCounts[t] = (tCounts[t] || 0) + 1; }));
+  SRC.forEach(p => p.types.forEach(t => { tCounts[t] = (tCounts[t] || 0) + 1; }));
   const types = Object.keys(tCounts).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
   const tEl = document.getElementById("typeChips");
   if (!types.length) { tEl.innerHTML = ""; return; }
@@ -4210,20 +5961,56 @@ function sectionHTML(title, items, cls) {
   </section>`;
 }
 
-function famSectionHTML(f, items) {
+/* A card for an old repo: no domain to link, so the title goes to the repo. */
+function archCardHTML(a) {
+  const repo = a.repos[0] || "";
+  const title = repo
+    ? `<a class="domain" href="${ESC(repo)}" target="_blank" rel="noopener" title="${ESC(repo)}">${ESC(a.name)} <span class="arrow">↗</span></a>`
+    : `<span class="domain">${ESC(a.name)}</span>`;
+  const types = `<div class="types">${kindBadge(a.kind)}<span class="tbadge era-${a.era}">${ERA_LABEL[a.era]}</span>${
+    a.types.map(t => `<span class="tbadge ${TYPE_CLASS(t)}">${ESC(t)}</span>`).join("")}</div>`;
+  const links = a.repos.map(r => `<a class="repo" href="${ESC(r)}" target="_blank" rel="noopener" title="${ESC(r)}">${GH_SVG}${ESC(repoLabel(r))}</a>`);
+  const graphLink = `<a class="repo" href="graph.html?focus=${encodeURIComponent(a.name)}" title="Show in the graph view">${GRAPH_SVG}graph</a>`;
+  return `<div class="card k-${a.kind} arch era-${a.era}" style="--fc:${famColor(a.family, 70)}">
+    <div class="head"><div>
+      ${a.ecosystem ? `<div class="ecotag">${ESC(a.ecosystem)}</div>` : ""}
+      ${title}
+    </div></div>
+    ${types}
+    ${a.description ? `<div class="desc">${ESC(a.description)}</div>` : ""}
+    <div class="cardfoot">${links.join("")}${graphLink}</div>
+  </div>`;
+}
+
+function famSectionHTML(f, items, card) {
   return `<section class="group fam" style="--fc:${famColor(f, 70)};--fb:${famColor(f, 55, .5)}">
     <h2><span class="fdot"></span>${ESC(f)} <span class="cnt">${items.length}</span><span class="bar"></span></h2>
-    <div class="grid">${items.map(cardHTML).join("")}</div>
+    <div class="grid">${items.map(card || cardHTML).join("")}</div>
   </section>`;
 }
 
 function render() {
   renderKinds();
   renderChips();
-  const list = DATA.filter(matches);
+  const SRC = ARCH() ? archItems() : DATA;
+  const list = SRC.filter(matches);
   const main = document.getElementById("main");
   if (!list.length) {
     main.innerHTML = `<div class="empty"><div class="big">🔍</div>No projects match your filters.</div>`;
+  } else if (ARCH()) {
+    // Two bands, the repos worth reviving first; each grouped by family.
+    const byName = (a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+    main.innerHTML = ERAS.filter(r => r !== "current").map(r => {
+      const items = list.filter(a => a.era === r);
+      if (!items.length) return "";
+      const groups = {};
+      items.forEach(a => { (groups[a.family] = groups[a.family] || []).push(a); });
+      return `<section class="band era-${r}" id="${r}">
+        <div class="bhead"><h2>${ERA_LABEL[r]} <span class="cnt">${items.length}</span></h2>
+          <span class="blurb">— ${ERA_BLURB[r]}</span></div>
+        ${Object.keys(groups).sort(famSort).map(f => famSectionHTML(f, groups[f].sort(byName), archCardHTML)).join("")}
+      </section>`;
+    }).join("");
   } else {
     let out = "";
     // Showcase featured projects at the top of the unfiltered landing view.
@@ -4248,8 +6035,9 @@ function render() {
     });
     main.innerHTML = out;
   }
-  document.getElementById("footCount").textContent =
-    `${list.length} of ${DATA.length} deployed project${DATA.length === 1 ? "" : "s"}`;
+  document.getElementById("footCount").textContent = ARCH()
+    ? `${list.length} of ${SRC.length} old repo${SRC.length === 1 ? "" : "s"}`
+    : `${list.length} of ${DATA.length} deployed project${DATA.length === 1 ? "" : "s"}`;
 }
 
 function setStatus(kind, text) {
@@ -4263,15 +6051,15 @@ const q = document.getElementById("q");
 const q0 = new URLSearchParams(location.search).get("q");   // deep link, e.g. from the graph view
 if (q0) { q.value = q0; state.q = q0.trim().toLowerCase(); }
 const k0 = new URLSearchParams(location.search).get("kind");
-if (KINDS.includes(k0)) state.kind = k0;
+if (KINDS.includes(k0) || k0 === "archive") state.kind = k0;
 setStatus("snap", "snapshot");
 render();
 
 /* live refresh: fetch both tabs and join them in the browser */
 loadLive().then(({ projects, services, maps }) => {
   if (!projects.length) { setStatus("snap", "snapshot"); return; }
-  DATA = enrich(projects, services || (typeof SERVICES !== "undefined" ? SERVICES : []),
-                maps || (typeof MAPS !== "undefined" ? MAPS : []));
+  if (services) SVCS = services;
+  DATA = enrich(projects, SVCS, maps || (typeof MAPS !== "undefined" ? MAPS : []));
   render();
   setStatus("live", "live · synced with sheet");
 }).catch(() => setStatus("snap", "snapshot (offline)"));

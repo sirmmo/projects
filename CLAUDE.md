@@ -33,7 +33,7 @@ Three tabs of one published sheet, joined **in the browser** on the service name
 | Tab | Rows | Key columns |
 | --- | --- | --- |
 | `gid=0` — deployed domains | one per deployed domain | `e` (display name), `dominio`, `ecosystem`, `servizio`, `BE hosting`, `FE hosting`, `others`, `status`, `forward to`, `attention`, `featured`, `description` |
-| `gid=554397184` — services catalog | one per service | `Servizio`, `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria`, `famiglia` |
+| `gid=554397184` — services catalog | one per service | `Servizio`, `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria`, `famiglia`, `stato` (then the metric columns, looked up from `metriche`) |
 | `gid=1984372056` — maps | one per map | `Project` (a **list**), `Name`, `url`, `franchise` |
 
 Things that will bite you:
@@ -68,6 +68,15 @@ Things that will bite you:
   works (sorted after them, hue hashed from the name). A row the catalog does
   not describe takes the family of its ecosystem (`ecoFamilies()`, a vote over
   the catalog). In the graph it is `n.fam`; hubs take their members' majority.
+- `stato` gives a service its **era**: blank is current; `da rivedere`
+  (*to revisit*) and `antichità` (*antiquities*) file the old GitHub repos.
+  `eraOf()` in `sheet.js` reads it. The graph shows only current services until
+  the Era chips (or `?era=review|old|all`, or `?focus=` on an old repo) switch
+  the others on; old ones are drawn faded, ones to revisit with a dotted halo.
+  The list view keeps them out of the deployed bands and lists them in the
+  **Antiquities** tab (`?kind=archive`), shaped by `archItems()` like deployed
+  rows so `matches()` and the chips work on both. Old repos' ecosystems are
+  hued after the current ones, so adding them never recolours a hub.
 - A `uses` edge keeps `kind: "uses"` (springs, degree, panels) and gets
   `rel` = `built` / `runs` / `integ` from the target's kind; `edgeKey()` is what
   filters, chips and the legend key on.
@@ -163,6 +172,28 @@ node kinds — `svc`, `eco`, `inst` — and five edge kinds: `uses`, `eco`, `fwd
 Free-text sheet values are mapped to CSS classes by `hostClass()` and
 `TYPE_CLASS()`; a new hosting provider or service type needs a matching class in
 `shell.css` or it silently falls back to the generic style.
+
+## Project metrics (languages and size)
+
+`tools/metrics.py` measures every catalogued service with
+[scc](https://github.com/boyter/scc) and writes `data/metrics.csv`
+(`Servizio`, `linguaggio`, `linguaggi`, `righe codice`, `file`, `KB`, `fonte`,
+`misurato`). It runs **on the server**, not in Actions, because most of the code
+only exists there: `tools/metrics-cron.sh` is installed as
+`/etc/cron.d/projects-metrics` (Mondays) and pushes the CSV when it changes.
+
+- The sheet pulls the file in: tab `metriche` is one `IMPORTDATA` of the raw
+  CSV, and `progetti` looks it up by `Servizio` with one `ARRAYFORMULA`. So the
+  script needs no Google credentials — only `git push`.
+- Folders come from `tools/folders.local.json` (a git-ignored copy of the
+  sheet's private `cartelle` tab — server paths are never committed), then a
+  local clone whose origin is the catalog's `Repo`, then a shallow clone of the
+  public repo in `/var/cache/projects-metrics`. Folders containing other
+  projects' folders are dropped so nothing is counted twice.
+- Only code counts: data and prose formats (`NOT_CODE`) are skipped unless a
+  project has nothing else (Lilienstern games are TOML + `.lil` scripts).
+- `python3 tools/metrics.py --only <service>` measures a few services and
+  writes nothing — the way to check a new folder mapping.
 
 ## Deployment
 

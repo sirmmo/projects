@@ -26,6 +26,16 @@ Infrastructure, Clients. Inside each kind's band the list is grouped by family,
 each card names its ecosystem, and the filter row offers families; picking one
 opens a second row with that family's ecosystems.
 
+Old GitHub repos are catalogued too, with an **era** in the `stato` column:
+`da rivedere` (*to revisit*: worth reviving with today's tools) or `antichità`
+(*antiquities*: kept as history). They stay out of the default views: the list
+shows them in the **Antiquities** tab (`?kind=archive`), the graph behind its Era
+chips (`?era=review`, `?era=old`, `?era=all`).
+
+Each service's **languages and size** are measured weekly by
+`tools/metrics.py` into `data/metrics.csv`, which the sheet's `metriche` tab
+imports and `progetti` looks up (see `CLAUDE.md`).
+
 **Featured** projects (`featured = yes`) are showcased in a gold rail at the top
 of the landing view, carry a ★ marker on their card, and have their own filter.
 
@@ -82,7 +92,7 @@ Three tabs of the published Google Sheet feed the page:
 | Tab | What it provides |
 | --- | --- |
 | [`gid=0`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=0&single=true&output=csv) | deployed domains (`status = deployed`), name, hosting, ecosystem, description |
-| [`gid=554397184`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=554397184&single=true&output=csv) | services catalog — `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria`, `famiglia` |
+| [`gid=554397184`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=554397184&single=true&output=csv) | services catalog — `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria`, `famiglia`, `stato` |
 | [`gid=1984372056`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=1984372056&single=true&output=csv) | maps a service hosts — `Project`, `Name`, `url`, `franchise` |
 
 The page joins them in the browser on the service name (case/punctuation

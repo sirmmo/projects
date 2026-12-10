@@ -42,6 +42,22 @@ const KIND_BLURB = {
   tool: "things you build and run projects with",
   library: "building blocks other code embeds",
 };
+/* Era: the catalog's `stato` column. Blank means a current project; old
+   repos are filed as `da rivedere` (worth reviving with today's tools) or
+   `antichità` (kept as history). Both views hide them until asked. */
+const ERAS = ["current", "review", "old"];
+const ERA_LABEL = { current: "Current", review: "To revisit", old: "Antiquities" };
+const ERA_BLURB = {
+  current: "what is being worked on",
+  review: "old repos worth reviving with today's tools",
+  old: "old repos kept as history",
+};
+function eraOf(s) {
+  const v = ((s && s.status) || "").toLowerCase();
+  if (/rived|revis|review/.test(v)) return "review";
+  if (/antich|archiv|legacy|old/.test(v)) return "old";
+  return "current";
+}
 const KIND_ALIAS = {
   prodotto: "product", prodotti: "product", product: "product", products: "product",
   strumento: "tool", strumenti: "tool", tool: "tool", tools: "tool",
@@ -216,9 +232,11 @@ function csvToServices(text) {
     (found, want) => found >= 0 ? found : head.findIndex(h => h.toLowerCase() === want), -1);
   const famIdx = ["famiglia", "family"].reduce(
     (found, want) => found >= 0 ? found : head.findIndex(h => h.toLowerCase() === want), -1);
+  const statIdx = ["stato", "status"].reduce(
+    (found, want) => found >= 0 ? found : head.findIndex(h => h.toLowerCase() === want), -1);
   const c = { name: idx("Servizio"), type: idx("type"), sub: idx("subtype"), pkg: idx("package"),
     eco: idx("ecosistema"), uses: idx("uses"), repo: idx("Repo"), desc: idx("Descrizione"), kind: kindIdx,
-    fam: famIdx };
+    fam: famIdx, status: statIdx };
   const g = (r, k) => (k >= 0 && r[k] != null ? r[k].trim() : "");
   const out = [];
   for (let r = 1; r < rows.length; r++) {
@@ -226,7 +244,7 @@ function csvToServices(text) {
     if (!g(row, c.name)) continue;
     out.push({ name: g(row, c.name), type: g(row, c.type), subtype: g(row, c.sub), package: g(row, c.pkg),
       ecosystem: g(row, c.eco), uses: g(row, c.uses), repo: g(row, c.repo), description: g(row, c.desc),
-      kind: g(row, c.kind), family: g(row, c.fam) });
+      kind: g(row, c.kind), family: g(row, c.fam), status: g(row, c.status) });
   }
   return out;
 }
