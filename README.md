@@ -7,6 +7,19 @@ generated from a published Google Sheet.
 
 ## What it shows
 
+Every project is one of three **kinds**, set in the catalog's `categoria` column:
+
+| Kind | Shape in the graph | What it is |
+| --- | --- | --- |
+| **Product** (`prodotto`) | ● circle | something people use or play: an app, a game, a site, an atlas, a manual |
+| **Tool** (`strumento`) | ■ square | something you build and run projects with: editors, CLIs, plugins, MCP servers, gateways, the services other projects sit on |
+| **Library** (`libreria`) | ⬢ hexagon | a building block other code embeds: packages, engines, formats and vocabularies |
+
+The list view opens with a switch between the three (All · Products · Tools ·
+Libraries, deep-linkable as `?kind=product|tool|library`) and lays the page out
+as one band per kind; every card carries its kind badge and a coloured left edge.
+A service with the column left blank gets a kind guessed from its `type`.
+
 **Featured** projects (`featured = yes`) are showcased in a gold rail at the top
 of the landing view, carry a ★ marker on their card, and have their own filter.
 
@@ -27,7 +40,10 @@ Search (`/`), filter by ecosystem, filter by service type, or filter to *needs a
 
 `graph.html` is a second view of the same data — the ecosystems as a force-directed
 graph instead of a list. Nodes are **services** (from the catalog tab), sized by how
-connected they are and coloured by ecosystem; edges are:
+connected they are, shaped by kind (circle / square / hexagon) and coloured by
+kind or — with the **Colour** button — by ecosystem. The **Kind** chips show or hide
+products, tools and libraries (shift-click shows one alone; `?kind=` works here too).
+Edges are:
 
 | Edge | Meaning |
 | --- | --- |
@@ -54,7 +70,7 @@ Three tabs of the published Google Sheet feed the page:
 | Tab | What it provides |
 | --- | --- |
 | [`gid=0`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=0&single=true&output=csv) | deployed domains (`status = deployed`), name, hosting, ecosystem, description |
-| [`gid=554397184`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=554397184&single=true&output=csv) | services catalog — `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione` |
+| [`gid=554397184`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=554397184&single=true&output=csv) | services catalog — `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria` |
 | [`gid=1984372056`](https://docs.google.com/spreadsheets/d/e/2PACX-1vRTgXiDl9xtdUWBDITRCkGW0n2W4fIdgoNjlMzWJphk1G7AE-8J9sv8rp8CGkrH51vshv1a8TUtcc_i/pub?gid=1984372056&single=true&output=csv) | maps a service hosts — `Project`, `Name`, `url`, `franchise` |
 
 The page joins them in the browser on the service name (case/punctuation

@@ -25,6 +25,47 @@ const ESC = s => (s || "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;",
 const domainURL = d => { const v = (d || "").trim(); return /^https?:\/\//i.test(v) ? v : "https://" + v; };
 const domainLabel = d => (d || "").trim().replace(/^https?:\/\//i, "").replace(/\?.*$/, "").replace(/\/+$/, "");
 
+/* ---- product / tool / library ----
+   Every catalog service is one of three kinds, from the catalog's `categoria`
+   column (Italian or English values):
+     product  — something people use or play: an app, a game, a site, an atlas
+     tool     — something you build or run things with: editors, CLIs, plugins,
+                MCP servers, gateways, the services other projects sit on
+     library  — a building block other code embeds: packages, engines, formats
+                and vocabularies
+   A service with the column left blank gets a kind guessed from its `type`. */
+const KINDS = ["product", "tool", "library"];
+const KIND_LABEL = { product: "Product", tool: "Tool", library: "Library" };
+const KIND_PLURAL = { product: "Products", tool: "Tools", library: "Libraries" };
+const KIND_BLURB = {
+  product: "things people use or play",
+  tool: "things you build and run projects with",
+  library: "building blocks other code embeds",
+};
+const KIND_ALIAS = {
+  prodotto: "product", prodotti: "product", product: "product", products: "product",
+  strumento: "tool", strumenti: "tool", tool: "tool", tools: "tool",
+  libreria: "library", librerie: "library", library: "library", libraries: "library", lib: "library",
+};
+const FRONT_TYPES = ["spa", "webfront", "blog", "desktop", "manual", "rpgmanual", "telegram", "chromeextension"];
+function kindOf(s) {
+  if (!s) return "product";
+  const k = KIND_ALIAS[norm(s.kind)];
+  if (k) return k;
+  const types = splitList(s.type).map(norm);
+  if (types.includes("library") && !types.some(t => FRONT_TYPES.includes(t))) return "library";
+  if (types.length && types.every(t => t === "backend" || t === "docker")) return "tool";
+  return "product";
+}
+/* A domain running several services shows the most user-facing of them. */
+const bestKind = kinds => KINDS.find(k => kinds.includes(k)) || "product";
+const KIND_SVG = {
+  product: `<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>`,
+  tool: `<svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.2" y="1.2" width="7.6" height="7.6" rx="2" fill="currentColor"/></svg>`,
+  library: `<svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 .6 8.8 2.8v4.4L5 9.4 1.2 7.2V2.8z" fill="currentColor"/></svg>`,
+};
+const kindBadge = k => `<span class="kbadge k-${k}" title="${KIND_LABEL[k]}: ${KIND_BLURB[k]}">${KIND_SVG[k]}${KIND_LABEL[k]}</span>`;
+
 /* ---- join the deployed list with the services catalog ---- */
 function serviceIndex(services) {
   const idx = {};
@@ -67,6 +108,7 @@ function enrich(projects, services, maps) {
   return projects.map(p => {
     const svcs = servicesFor(p, idx);
     return Object.assign({}, p, {
+      kind: bestKind(svcs.map(kindOf)),
       types: uniq(svcs.flatMap(s => splitList(s.type))),
       subtypes: uniq(svcs.flatMap(s => splitList(s.subtype))),
       repos: uniq(svcs.map(s => s.repo).filter(Boolean)),
@@ -136,15 +178,20 @@ function csvToServices(text) {
   if (!rows.length) return [];
   const head = rows[0].map(h => h.trim());
   const idx = name => head.indexOf(name);
+  // The category column is headed "categoria" in the sheet; the English names
+  // are accepted too, in case it is ever renamed.
+  const kindIdx = ["categoria", "category", "kind"].reduce(
+    (found, want) => found >= 0 ? found : head.findIndex(h => h.toLowerCase() === want), -1);
   const c = { name: idx("Servizio"), type: idx("type"), sub: idx("subtype"), pkg: idx("package"),
-    eco: idx("ecosistema"), uses: idx("uses"), repo: idx("Repo"), desc: idx("Descrizione") };
+    eco: idx("ecosistema"), uses: idx("uses"), repo: idx("Repo"), desc: idx("Descrizione"), kind: kindIdx };
   const g = (r, k) => (k >= 0 && r[k] != null ? r[k].trim() : "");
   const out = [];
   for (let r = 1; r < rows.length; r++) {
     const row = rows[r];
     if (!g(row, c.name)) continue;
     out.push({ name: g(row, c.name), type: g(row, c.type), subtype: g(row, c.sub), package: g(row, c.pkg),
-      ecosystem: g(row, c.eco), uses: g(row, c.uses), repo: g(row, c.repo), description: g(row, c.desc) });
+      ecosystem: g(row, c.eco), uses: g(row, c.uses), repo: g(row, c.repo), description: g(row, c.desc),
+      kind: g(row, c.kind) });
   }
   return out;
 }

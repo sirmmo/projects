@@ -131,6 +131,44 @@ kbd { font-size: 11px; color: var(--txt-faint); border: 1px solid var(--line); b
 .badge.pub   { color:#ff9a7a; border-color:#5a3328; }
 .badge.ext   { color:#9aa3b8; border-color:#33394d; }
 
+/* ---- product / tool / library ----
+   One colour per kind, used by the card badge, the card's left edge, the kind
+   switch and the graph legend. */
+:root { --k-product: #6ea8fe; --k-tool: #43d39e; --k-library: #c39bff; }
+.kbadge {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 9px 3px 8px; border-radius: 6px; border: 1px solid;
+}
+.kbadge svg { flex: none; }
+.kbadge.k-product { color: var(--k-product); background: rgba(110,168,254,.12); border-color: rgba(110,168,254,.4); }
+.kbadge.k-tool    { color: var(--k-tool);    background: rgba(67,211,158,.11);  border-color: rgba(67,211,158,.4); }
+.kbadge.k-library { color: var(--k-library); background: rgba(195,155,255,.12); border-color: rgba(195,155,255,.4); }
+
+/* the kind switch: one big segmented control above the filters */
+.kinds { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 0 0; }
+.ktab {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none;
+  padding: 9px 14px 9px 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--txt-dim); transition: all .14s; min-width: 0;
+}
+.ktab:hover { color: var(--txt); border-color: #38405a; }
+.ktab .kt { display: flex; flex-direction: column; line-height: 1.2; }
+.ktab .kn { font-size: 14px; font-weight: 700; color: var(--txt); }
+.ktab .kn .n { font-size: 12px; font-weight: 600; color: var(--txt-faint); margin-left: 4px; }
+.ktab .kb { font-size: 11px; color: var(--txt-faint); }
+.ktab .ksw { width: 12px; height: 12px; flex: none; display: grid; place-items: center; }
+.ktab.k-product .ksw { color: var(--k-product); }
+.ktab.k-tool .ksw    { color: var(--k-tool); }
+.ktab.k-library .ksw { color: var(--k-library); }
+.ktab.on { color: var(--txt); background: var(--panel-2); }
+.ktab.on.k-all     { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.ktab.on.k-product { border-color: var(--k-product); box-shadow: 0 0 0 1px var(--k-product) inset; }
+.ktab.on.k-tool    { border-color: var(--k-tool);    box-shadow: 0 0 0 1px var(--k-tool) inset; }
+.ktab.on.k-library { border-color: var(--k-library); box-shadow: 0 0 0 1px var(--k-library) inset; }
+.ktab.off { opacity: .45; }
+@media (max-width: 720px) { .ktab .kb { display: none; } }
+
 .types { display: flex; flex-wrap: wrap; gap: 6px; }
 .tbadge {
   font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;

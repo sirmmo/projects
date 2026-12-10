@@ -33,7 +33,7 @@ Three tabs of one published sheet, joined **in the browser** on the service name
 | Tab | Rows | Key columns |
 | --- | --- | --- |
 | `gid=0` — deployed domains | one per deployed domain | `e` (display name), `dominio`, `ecosystem`, `servizio`, `BE hosting`, `FE hosting`, `others`, `status`, `forward to`, `attention`, `featured`, `description` |
-| `gid=554397184` — services catalog | one per service | `Servizio`, `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione` |
+| `gid=554397184` — services catalog | one per service | `Servizio`, `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria` |
 | `gid=1984372056` — maps | one per map | `Project` (a **list**), `Name`, `url`, `franchise` |
 
 Things that will bite you:
@@ -57,6 +57,12 @@ Things that will bite you:
   fallback to a catalog entry named after the domain. `servizio` may be a
   comma-separated list — one domain can run several services.
 - `--` is a "not set" placeholder throughout, filtered out by `splitList()`.
+- `categoria` sorts every service into **product / tool / library**
+  (`prodotto` / `strumento` / `libreria`; English values accepted too).
+  `kindOf()` in `sheet.js` reads it and guesses from `type` when it is blank;
+  `enrich()` gives a deployed row the most user-facing kind of its services
+  (`bestKind()`). In the graph the category lives on `n.cat`, because `n.kind`
+  is already the node type (`svc` / `eco` / `map`).
 - Maps are the named things a service hosts — OFM's worlds, say. They join on
   `Project` → service name, so they belong to the *service*, and every domain
   running that service shows them. `Project` is a **comma-separated list**: a
