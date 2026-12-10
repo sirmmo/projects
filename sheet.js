@@ -212,8 +212,13 @@ function csvToProjects(text) {
   // blank (exported as "Column 1"), and "name" is the obvious future. Take the
   // first of those that exists — and never a bare "Column N", which is now the
   // sheet's reversed-domain sort key.
-  const nameIdx = ["name", "e", "column 1"].reduce(
+  // It has also been headed "a": failing every known name, take the first
+  // column unless it is a known field.
+  const KNOWN = ["status", "dominio", "featured", "attention", "ecosystem", "servizio", "be hosting",
+    "fe hosting", "others", "forward to", "description"];
+  let nameIdx = ["name", "e", "a", "column 1"].reduce(
     (found, want) => found >= 0 ? found : head.findIndex(h => h.toLowerCase() === want), -1);
+  if (nameIdx < 0 && head.length && !KNOWN.includes(head[0].toLowerCase())) nameIdx = 0;
   const c = { name: nameIdx, dom: idx("dominio"), eco: idx("ecosystem"), svc: idx("servizio"),
     be: idx("BE hosting"), fe: idx("FE hosting"), oth: idx("others"), desc: idx("description"),
     st: idx("status"), fwd: idx("forward to"), att: idx("attention"), fea: idx("featured") };
@@ -278,16 +283,41 @@ function csvToMaps(text) {
 /* Fetch all three tabs. Resolves with the deployed rows plus the catalog and
    the maps (null when those tabs are unreachable — callers fall back to
    the embedded snapshot). Rejects only if the deployed tab itself fails. */
+/* ---- ecosystems tab: parent, uses, logo ---- */
+const ECOS_URL = MAPS_URL.replace(/gid=\d+/, "gid=147700616");
+function csvToEcos(text) {
+  const rows = parseCSV(text);
+  if (!rows.length) return [];
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  const c = { name: head.indexOf("name"), parent: head.indexOf("child of"), uses: head.indexOf("uses"), logo: head.indexOf("logo") };
+  const g = (r, k) => (k >= 0 && r[k] != null ? r[k].trim() : "");
+  return rows.slice(1).filter(r => g(r, c.name)).map(r => ({
+    name: g(r, c.name), parent: g(r, c.parent), uses: g(r, c.uses),
+    logo: /^https?:\/\//.test(g(r, c.logo)) ? g(r, c.logo) : "" }));
+}
+/* Logos by normalised ecosystem name; useEcos() refills it from the snapshot
+   and again from the live sheet. */
+const ECO_LOGO = {};
+function useEcos(list) {
+  Object.keys(ECO_LOGO).forEach(k => delete ECO_LOGO[k]);
+  (list || []).forEach(e => { if (e.logo) ECO_LOGO[norm(e.name)] = e.logo; });
+}
+const ecoLogo = name => ECO_LOGO[norm(name || "")] || "";
+const ecoLogoHTML = name => ecoLogo(name)
+  ? `<img class="ecologo" src="${ESC(ecoLogo(name))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
+
 function loadLive() {
   const soft = url => fetch(url, { cache: "no-store" }).then(r => r.ok ? r.text() : "").catch(() => "");
   return Promise.all([
     fetch(CSV_URL, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }),
     soft(CATALOG_URL),
     soft(MAPS_URL),
-  ]).then(([pText, sText, iText]) => ({
+    soft(ECOS_URL),
+  ]).then(([pText, sText, iText, eText]) => ({
     projects: csvToProjects(pText),
     services: sText ? csvToServices(sText) : null,
     maps: iText ? csvToMaps(iText) : null,
+    ecos: eText ? csvToEcos(eText) : null,
   }));
 }
 

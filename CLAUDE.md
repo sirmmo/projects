@@ -28,21 +28,28 @@ node --check /tmp/x.js
 
 ## The data model
 
-Three tabs of one published sheet, joined **in the browser** on the service name:
+Four tabs of one published sheet, joined **in the browser** on the service name:
 
 | Tab | Rows | Key columns |
 | --- | --- | --- |
 | `gid=0` — deployed domains | one per deployed domain | `e` (display name), `dominio`, `ecosystem`, `servizio`, `BE hosting`, `FE hosting`, `others`, `status`, `forward to`, `attention`, `featured`, `description` |
 | `gid=554397184` — services catalog | one per service | `Servizio`, `type`, `subtype`, `package`, `ecosistema`, `uses`, `Repo`, `Descrizione`, `categoria`, `famiglia`, `stato` (then the metric columns, looked up from `metriche`) |
 | `gid=1984372056` — maps | one per map | `Project` (a **list**), `Name`, `url`, `franchise` |
+| `gid=147700616` — ecosystems | one per ecosystem | `name`, `child of`, `uses`, `logo` (an image URL) |
 
 Things that will bite you:
 
 - Column names are **mixed Italian/English** and the display-name column keeps
-  moving: it is headed `e` today and used to be blank (exported as `Column 1`).
-  Both parsers take the first of `name` / `e` / `Column 1` that exists, and
-  deliberately ignore any other `Column N` — the sheet now uses one of those for
-  a reversed-domain sort key.
+  moving: it has been headed `e`, `a` and nothing at all (exported as
+  `Column 1`). Both parsers take the first of `name` / `e` / `a` / `Column 1`
+  that exists, else the first column unless it is a known field, and
+  deliberately ignore any other `Column N` — the sheet uses one of those for a
+  reversed-domain sort key. If cards suddenly show bare domains, check this.
+- Ecosystem logos come from the `ecosistemi` tab (`ECOS` snapshot literal,
+  `csvToEcos()` live). `useEcos()` fills `ECO_LOGO`; `ecoLogoHTML()` renders the
+  small image on card eyebrows, ecosystem chips and panels, and the graph draws
+  it inside the hub pill (`logoImg()` caches the images and redraws on load).
+  Only http(s) URLs are kept.
 - `dominio` is free text: a bare host, a host + path, or a whole URL down to the
   query string. Link through `domainURL()`, print through `domainLabel()` —
   never concatenate a scheme onto it.

@@ -230,3 +230,8 @@ footer a { color: var(--txt-dim); text-decoration: underline; text-underline-off
 .card.arch.era-old { opacity: .82; }
 .card.arch .domain { font-size: 15px; }
 .ktab.k-archive .ksw { color: #ff9f7a; }
+
+/* Ecosystem logos (the sheet's `ecosistemi` tab) */
+.ecologo { width: 14px; height: 14px; border-radius: 3px; object-fit: cover; vertical-align: -3px; margin-right: 5px; }
+.chip .ecologo { width: 13px; height: 13px; margin-right: 4px; }
+h2 .ecologo { width: 22px; height: 22px; border-radius: 5px; vertical-align: -4px; margin-right: 8px; }
