@@ -600,6 +600,19 @@ const PROJECTS = [
     "featured": ""
   },
   {
+    "name": "https://ingmmo.com/games",
+    "domain": "https://ingmmo.com/games",
+    "ecosystem": "Games",
+    "service": "jusplay games launcher",
+    "be": "",
+    "fe": "",
+    "others": "",
+    "description": "",
+    "forward": "",
+    "attention": "ok",
+    "featured": ""
+  },
+  {
     "name": "https://ingmmo.com/lilienstern/gangland-bologna",
     "domain": "https://ingmmo.com/lilienstern/gangland-bologna",
     "ecosystem": "Games",
@@ -699,6 +712,45 @@ const PROJECTS = [
     "fe": "",
     "others": "",
     "description": "Zappolino 1325, a comic capture-the-flag game where the flag is the wooden bucket of the battle of Zappolino between Bologna and Modena: grab it and carry it home while everyone hunts the carrier. Third person, solo against the computer or online with friends; built in Godot 4 and exported to the web.",
+    "forward": "",
+    "attention": "ok",
+    "featured": ""
+  },
+  {
+    "name": "https://foundryvtt.com/packages/ofm-blastzone",
+    "domain": "https://foundryvtt.com/packages/ofm-blastzone",
+    "ecosystem": "Gaming Libs",
+    "service": "OFM Blast zone",
+    "be": "",
+    "fe": "",
+    "others": "",
+    "description": "",
+    "forward": "",
+    "attention": "ok",
+    "featured": ""
+  },
+  {
+    "name": "https://foundryvtt.com/packages/ofm-map-canvas",
+    "domain": "https://foundryvtt.com/packages/ofm-map-canvas",
+    "ecosystem": "Gaming Libs",
+    "service": "OFM Map Canvas",
+    "be": "",
+    "fe": "",
+    "others": "",
+    "description": "",
+    "forward": "",
+    "attention": "ok",
+    "featured": ""
+  },
+  {
+    "name": "https://foundryvtt.com/packages/ofm-shared-world",
+    "domain": "https://foundryvtt.com/packages/ofm-shared-world",
+    "ecosystem": "Gaming Libs",
+    "service": "OFM Shared World",
+    "be": "",
+    "fe": "",
+    "others": "",
+    "description": "",
     "forward": "",
     "attention": "ok",
     "featured": ""
@@ -1481,19 +1533,6 @@ const PROJECTS = [
     "description": "XUL-J: stream the interface, not the page. A JSON take on Mozilla's XUL, sent as operations over SSE or MQTT, with a live demo, an LLM UI generator and bridges that serve unmodified WinForms and Swing apps to the browser.",
     "forward": "",
     "attention": "ok",
-    "featured": ""
-  },
-  {
-    "name": "https://ingmmo.com/games",
-    "domain": "https://ingmmo.com/games",
-    "ecosystem": "",
-    "service": "",
-    "be": "",
-    "fe": "",
-    "others": "",
-    "description": "",
-    "forward": "",
-    "attention": "nok",
     "featured": ""
   }
 ];
@@ -3568,7 +3607,7 @@ const SERVICES = [
   {
     "name": "OFM Map Canvas",
     "type": "Library",
-    "subtype": "foundryvtt",
+    "subtype": "FoundryVTT",
     "package": "https://foundryvtt.com/packages/ofm-map-canvas",
     "ecosystem": "FantasyMaps",
     "uses": "OFM, OHM",
@@ -3581,14 +3620,27 @@ const SERVICES = [
   {
     "name": "OFM Shared World",
     "type": "Library",
-    "subtype": "foundryvtt",
-    "package": "",
+    "subtype": "FoundryVTT",
+    "package": "https://foundryvtt.com/packages/ofm-shared-world",
     "ecosystem": "FantasyMaps",
     "uses": "GeoMQTT, OFM Map Canvas",
     "repo": "https://github.com/openfantasymap/ofm-shared-world",
     "description": "OFM Shared World: a Foundry VTT module that lets one table see, live, the actors of other tables moving across the same OFM world. It subscribes to the geomqtt tiles covered by the scene and draws foreign positions as lightweight canvas ghosts, without creating tokens or writing to the database.",
     "kind": "strumento",
     "family": "Fantasy Worlds & RPG",
+    "status": ""
+  },
+  {
+    "name": "OFM Blast zone",
+    "type": "Library",
+    "subtype": "FoundryVTT",
+    "package": "https://foundryvtt.com/packages/ofm-blastzone",
+    "ecosystem": "FantasyMaps",
+    "uses": "",
+    "repo": "",
+    "description": "",
+    "kind": "",
+    "family": "",
     "status": ""
   },
   {
