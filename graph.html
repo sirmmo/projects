@@ -6274,7 +6274,12 @@ function buildGraph(projects, services, maps) {
   // Current ecosystems first, so the old repos' ecosystems never shift their hues.
   const byName = (a, b) => a.toLowerCase().localeCompare(b.toLowerCase());
   const curEcos = uniq(nodes.filter(n => n.era === "current").flatMap(n => n.ecos)).sort(byName);
-  const ecoNames = curEcos.concat(uniq(nodes.flatMap(n => n.ecos)).filter(e => !curEcos.includes(e)).sort(byName));
+  const used = curEcos.concat(uniq(nodes.flatMap(n => n.ecos)).filter(e => !curEcos.includes(e)).sort(byName));
+  // Parents (`child of`) get a hub too, even with no service of their own;
+  // they are hued last, so they never shift the others.
+  const seenEco = new Set(used.map(norm));
+  const parents = uniq(used.flatMap(e => ecoLineage(e).slice(1))).filter(e => !seenEco.has(norm(e))).sort(byName);
+  const ecoNames = used.concat(parents.filter((e, i) => parents.findIndex(x => norm(x) === norm(e)) === i));
   const hueOf = {};
   ecoNames.forEach((e, i) => { hueOf[e] = Math.round((i * 137.508 + 205) % 360); });
   ecoNames.forEach(e => {
@@ -6299,10 +6304,22 @@ function buildGraph(projects, services, maps) {
     });
     n.uses.forEach(u => link(n, byKey.get("s:" + norm(u)), "uses"));
   });
+  // A sub-ecosystem hangs off its parent's hub.
+  nodes.filter(n => n.kind === "eco").forEach(h => {
+    const p = byKey.get("e:" + norm(ecoParent(h.name)));
+    if (p && p !== h) { link(h, p, "eco"); links[links.length - 1].sub = true; }
+  });
   // A hub sits in the family most of its members belong to.
   nodes.filter(n => n.kind === "eco").forEach(h => {
     const votes = {};
-    links.forEach(l => { if (l.kind === "eco" && l.t === h) votes[l.s.fam] = (votes[l.s.fam] || 0) + 1; });
+    links.forEach(l => { if (l.kind === "eco" && !l.sub && l.t === h) votes[l.s.fam] = (votes[l.s.fam] || 0) + 1; });
+    const top = Object.entries(votes).sort((a, b) => b[1] - a[1])[0];
+    if (top) h.fam = top[0];
+  });
+  // A parent with no service of its own sits in the family of its sub-ecosystems.
+  nodes.filter(n => n.kind === "eco" && !n.members).forEach(h => {
+    const votes = {};
+    nodes.filter(k => k.kind === "eco" && k.members && ecoIn(k.name, h.name)).forEach(k => { votes[k.fam] = (votes[k.fam] || 0) + k.members; });
     const top = Object.entries(votes).sort((a, b) => b[1] - a[1])[0];
     if (top) h.fam = top[0];
   });
@@ -6600,14 +6617,14 @@ const toWorld = (px, py) => [(px - view.x) / view.s, (py - view.y) / view.s];
 
 function visible(n) {
   if (n.kind === "map") return !LAYERS() && edgeOn.hosts && n.hosts.some(h => visible(h));
-  if (n.kind === "eco") return !LAYERS() && (state.eco === null ? !state.undeployed : n.name === state.eco);
+  if (n.kind === "eco") return !LAYERS() && (state.eco === null ? !state.undeployed : ecoIn(n.name, state.eco));
   if (!state.eras[n.era]) return false;
   if (!state.kinds[n.cat]) return false;
   if (state.fam !== null && !n.fams.includes(state.fam)) return false;
   if (state.undeployed && n.deployed) return false;
   if (state.featured && !n.featured) return false;
   if (state.attn && !n.nok) return false;
-  if (state.eco !== null && !n.ecos.includes(state.eco)) return false;
+  if (state.eco !== null && !n.ecos.some(e => ecoIn(e, state.eco))) return false;
   return true;
 }
 function applyFilters() {
@@ -6624,7 +6641,12 @@ function applyFilters() {
   }
   // Drop ecosystem hubs left without a single visible member.
   const populated = new Set();
-  G.links.forEach(l => { if (l.kind === "eco" && l.s.vis) populated.add(l.t); });
+  G.links.forEach(l => { if (l.kind === "eco" && !l.sub && l.s.vis) populated.add(l.t); });
+  // ... and a parent stays while any of its sub-ecosystems does.
+  for (let grew = true; grew;) {
+    grew = false;
+    G.links.forEach(l => { if (l.sub && populated.has(l.s) && !populated.has(l.t)) { populated.add(l.t); grew = true; } });
+  }
   G.nodes.forEach(n => { if (n.kind === "eco" && !populated.has(n)) n.vis = false; });
 
   // Recomputed after every adjustment above, so an map always agrees with
@@ -6733,7 +6755,8 @@ function draw() {
     ctx.globalAlpha = faded ? (LAYERS() ? 0.06 : 0.10) : (LAYERS() && !focus ? 0.55 : 1);
     const hue = l.kind === "eco" ? (l.t.hue != null ? l.t.hue : 250) : null;
     ctx.setLineDash(l.kind === "fwd" ? [px(7), px(6)] : l.kind === "repo" ? [px(2), px(5)] : []);
-    if (l.kind === "eco")       { ctx.strokeStyle = `hsla(${hue},60%,62%,.20)`; ctx.lineWidth = px(1.1); }
+    if (l.sub)                  { ctx.strokeStyle = `hsla(${hue},65%,66%,.55)`; ctx.lineWidth = px(1.8); ctx.setLineDash([px(5), px(4)]); }
+    else if (l.kind === "eco")  { ctx.strokeStyle = `hsla(${hue},60%,62%,.20)`; ctx.lineWidth = px(1.1); }
     else if (l.rel === "built") { ctx.strokeStyle = "rgba(195,155,255,.68)";    ctx.lineWidth = px(2); }
     else if (l.rel === "runs")  { ctx.strokeStyle = "rgba(67,211,158,.62)";     ctx.lineWidth = px(1.7); }
     else if (l.rel === "integ") { ctx.strokeStyle = "rgba(126,178,255,.55)";    ctx.lineWidth = px(1.4); }
@@ -7140,7 +7163,7 @@ cv.addEventListener("wheel", e => {
 function showTip(n, px, py) {
   if (!n) { tipEl.classList.remove("on"); return; }
   const sub = n.kind === "eco"
-    ? `${n.members} service${n.members === 1 ? "" : "s"}`
+    ? [ecoParent(n.name) && "in " + ecoParent(n.name), `${n.members} service${n.members === 1 ? "" : "s"}`].filter(Boolean).join(" · ")
     : n.kind === "map"
     ? [n.franchise, n.hosts.map(h => h.name).join(" + ")].filter(Boolean).join(" · ")
     : [KIND_LABEL[n.cat], n.ecos[0] || n.fam, domainLabel(n.domains[0]), n.types.join(" · "),
@@ -7251,16 +7274,21 @@ function mapPanel(n) {
 }
 
 function hubPanel(n) {
-  const members = G.links.filter(l => l.kind === "eco" && l.t === n).map(l => l.s)
+  const subs = G.links.filter(l => l.sub && l.t === n).map(l => l.s)
+    .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+  const parent = G.byKey.get("e:" + norm(ecoParent(n.name)));
+  const members = G.links.filter(l => l.kind === "eco" && !l.sub && l.t === n).map(l => l.s)
     .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   return `<div class="close" title="Close">✕</div>
     <div>
       <div class="eyebrow">Ecosystem</div>
       <h2>${ecoLogoHTML(n.name)}${ESC(n.name)}</h2>
     </div>
-    <div class="meta">${members.length} service${members.length === 1 ? "" : "s"}${
+    <div class="meta">${subs.length ? `${subs.length} sub-ecosystem${subs.length === 1 ? "" : "s"} · ` : ""}${members.length} service${members.length === 1 ? "" : "s"}${
       members.some(m => !m.deployed) ? ` · ${members.filter(m => m.deployed).length} deployed` : ""}</div>
-    <section><span class="lbl">Services</span><div class="rel">${relBtns(members)}</div></section>
+    ${parent ? `<section><span class="lbl">Part of</span><div class="rel">${relBtns([parent])}</div></section>` : ""}
+    ${subs.length ? `<section><span class="lbl">Sub-ecosystems</span><div class="rel">${relBtns(subs)}</div></section>` : ""}
+    ${members.length ? `<section><span class="lbl">Services</span><div class="rel">${relBtns(members)}</div></section>` : ""}
     <a class="golist" href="./?q=${encodeURIComponent(n.name)}">Open in the list view →</a>`;
 }
 
@@ -7308,9 +7336,8 @@ function renderChips() {
   else {
     const counts = {};
     svc.filter(n => n.fams.includes(state.fam)).forEach(n => n.ecos.forEach(e => { counts[e] = (counts[e] || 0) + 1; }));
-    const ecos = Object.keys(counts).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-    ecEl.innerHTML = `<span class="flabel">Ecosystem</span>` + ecos.map(e =>
-      `<div class="chip kind ${state.eco === e ? "on" : ""}" data-eco="${ESC(e)}">${ESC(e)} <span class="n">${counts[e]}</span></div>`).join("");
+    ecEl.innerHTML = `<span class="flabel">Ecosystem</span>` + ecoTree(counts).map(({ name: e, count, depth }) =>
+      `<div class="chip kind${depth ? " sub" : ""} ${state.eco === e ? "on" : ""}"${ecoChipStyle(depth)} data-eco="${ESC(e)}">${ecoLogoHTML(e)}${ESC(e)} <span class="n">${count}</span></div>`).join("");
     ecEl.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
       state.eco = state.eco === ch.dataset.eco ? null : ch.dataset.eco;
       if (state.eco) state.undeployed = false;

@@ -295,13 +295,50 @@ function csvToEcos(text) {
     name: g(r, c.name), parent: g(r, c.parent), uses: g(r, c.uses),
     logo: /^https?:\/\//.test(g(r, c.logo)) ? g(r, c.logo) : "" }));
 }
-/* Logos by normalised ecosystem name; useEcos() refills it from the snapshot
-   and again from the live sheet. */
-const ECO_LOGO = {};
+/* Logos and parents (`child of`) by normalised ecosystem name; useEcos()
+   refills both from the snapshot and again from the live sheet. */
+const ECO_LOGO = {}, ECO_PARENT = {};
 function useEcos(list) {
-  Object.keys(ECO_LOGO).forEach(k => delete ECO_LOGO[k]);
-  (list || []).forEach(e => { if (e.logo) ECO_LOGO[norm(e.name)] = e.logo; });
+  [ECO_LOGO, ECO_PARENT].forEach(m => Object.keys(m).forEach(k => delete m[k]));
+  (list || []).forEach(e => {
+    const k = norm(e.name);
+    if (e.logo && !ECO_LOGO[k]) ECO_LOGO[k] = e.logo;
+    if (e.parent && !ECO_PARENT[k] && norm(e.parent) !== k) ECO_PARENT[k] = e.parent;
+  });
 }
+/* An ecosystem and its ancestors, nearest first. The sheet is hand-edited, so
+   a loop in `child of` just stops the walk. */
+function ecoLineage(name) {
+  const out = [], seen = new Set();
+  for (let e = name; e && !seen.has(norm(e)); e = ECO_PARENT[norm(e)]) { seen.add(norm(e)); out.push(e); }
+  return out;
+}
+const ecoParent = name => ECO_PARENT[norm(name || "")] || "";
+// Does ecosystem `e` sit inside `target` (or is it `target`)?
+const ecoIn = (e, target) => ecoLineage(e).some(a => norm(a) === norm(target));
+// "OntoRAG › TCG-schema"
+const ecoPath = name => ecoLineage(name).reverse().join(" › ");
+/* Chips for a set of ecosystems, grouped under their parents: every ancestor is
+   added, counts roll up to it, and children follow their parent with `depth`. */
+function ecoTree(counts) {
+  const all = {}, kids = {};
+  Object.keys(counts).forEach(e => ecoLineage(e).forEach((a, i, l) => {
+    all[a] = all[a] || 0;
+    if (i + 1 < l.length) (kids[l[i + 1]] = kids[l[i + 1]] || new Set()).add(a);
+  }));
+  Object.entries(counts).forEach(([e, n]) => ecoLineage(e).forEach(a => { all[a] += n; }));
+  const byName = (a, b) => (a.toLowerCase() || "~").localeCompare(b.toLowerCase() || "~");
+  const out = [], seen = new Set();
+  const walk = (e, depth) => {
+    if (seen.has(e)) return;
+    seen.add(e); out.push({ name: e, count: all[e], depth, sub: !!(kids[e] && kids[e].size) });
+    [...(kids[e] || [])].sort(byName).forEach(k => walk(k, depth + 1));
+  };
+  Object.keys(all).filter(e => !ecoParent(e) || !(ecoParent(e) in all)).sort(byName).forEach(e => walk(e, 0));
+  Object.keys(all).sort(byName).forEach(e => walk(e, 0));   // anything a loop hid
+  return out;
+}
+const ecoChipStyle = d => d ? ` style="--d:${d}"` : "";
 const ecoLogo = name => ECO_LOGO[norm(name || "")] || "";
 const ecoLogoHTML = name => ecoLogo(name)
   ? `<img class="ecologo" src="${ESC(ecoLogo(name))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";

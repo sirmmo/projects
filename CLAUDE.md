@@ -50,6 +50,15 @@ Things that will bite you:
   small image on card eyebrows, ecosystem chips and panels, and the graph draws
   it inside the hub pill (`logoImg()` caches the images and redraws on load).
   Only http(s) URLs are kept.
+- The same tab's `child of` nests ecosystems (`ECO_PARENT`, filled by
+  `useEcos()`). `ecoLineage()` walks up (a loop in the sheet just stops it),
+  `ecoIn(e, parent)` is what every ecosystem filter tests, so choosing a parent
+  keeps its sub-ecosystems too, and `ecoTree()` orders the Ecosystem chips with
+  children after their parent (class `sub`) and counts rolled up. Card eyebrows
+  print the path (`ecoPath()`: "OntoRAG › TCG-schema"). In the graph a parent
+  gets a hub even with no service of its own, each child hub is linked to it
+  (an `eco` link with `sub: true`, dashed, kept out of the family vote and the
+  member list), and a parent stays visible while any sub-ecosystem does.
 - `dominio` is free text: a bare host, a host + path, or a whole URL down to the
   query string. Link through `domainURL()`, print through `domainLabel()` —
   never concatenate a scheme onto it.

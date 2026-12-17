@@ -6156,10 +6156,10 @@ function matches(p) {
   if (state.featured && !isFeat(p)) return false;
   if (state.fam !== null && !p.families.includes(state.fam)) return false;
   if (state.attn && p.attention.toLowerCase() !== "nok") return false;
-  if (state.eco !== null && (p.ecosystem || "") !== state.eco) return false;
+  if (state.eco !== null && (state.eco === "" ? (p.ecosystem || "") !== "" : !ecoIn(p.ecosystem, state.eco))) return false;
   if (state.type !== null && !p.types.some(t => t.toLowerCase() === state.type.toLowerCase())) return false;
   if (state.q) {
-    const hay = [p.name, p.domain, p.service, p.ecosystems.join(" "), p.be, p.fe, p.others, p.forward,
+    const hay = [p.name, p.domain, p.service, p.ecosystems.flatMap(ecoLineage).join(" "), p.be, p.fe, p.others, p.forward,
       p.description, p.types.join(" "), p.subtypes.join(" "), p.uses.join(" "),
       p.packages.join(" "), p.repos.join(" "),
       p.maps.map(i => i.name + " " + i.franchise).join(" ")].join(" ").toLowerCase();
@@ -6235,9 +6235,10 @@ function renderChips() {
   else {
     const counts = {};
     SRC.filter(p => p.families.includes(state.fam)).forEach(p => { const k = p.ecosystem || ""; counts[k] = (counts[k] || 0) + 1; });
-    const ecos = Object.keys(counts).sort((a, b) => (a.toLowerCase() || "zzz").localeCompare(b.toLowerCase() || "zzz"));
-    ecEl.innerHTML = `<span class="flabel">Ecosystem</span>` + ecos.map(e =>
-      `<div class="chip kind ${state.eco === e ? "on" : ""}" data-eco="${ESC(e)}">${ecoLogoHTML(e)}${ESC(ECO_LABEL(e))} <span class="n">${counts[e]}</span></div>`).join("");
+    const other = counts[""]; delete counts[""];
+    const ecos = ecoTree(counts).concat(other ? [{ name: "", count: other, depth: 0 }] : []);
+    ecEl.innerHTML = `<span class="flabel">Ecosystem</span>` + ecos.map(({ name: e, count, depth }) =>
+      `<div class="chip kind${depth ? " sub" : ""} ${state.eco === e ? "on" : ""}"${ecoChipStyle(depth)} data-eco="${ESC(e)}">${ecoLogoHTML(e)}${ESC(ECO_LABEL(e))} <span class="n">${count}</span></div>`).join("");
     ecEl.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
       state.eco = state.eco === ch.dataset.eco ? null : ch.dataset.eco;
       render();
@@ -6298,7 +6299,7 @@ function cardHTML(p) {
   return `<div class="card k-${p.kind}${fea ? " featured" : ""}" style="--fc:${famColor(p.family, 70)}">
     <div class="head">
       <div>
-        ${p.ecosystem ? `<div class="ecotag">${ecoLogoHTML(p.ecosystem)}${ESC(p.ecosystem)}</div>` : ""}
+        ${p.ecosystem ? `<div class="ecotag">${ecoLogoHTML(p.ecosystem)}${ESC(ecoPath(p.ecosystem))}</div>` : ""}
         <a class="domain${titleMono}" href="${ESC(url)}" target="_blank" rel="noopener" title="${ESC(url)}">${star}${ESC(title)} <span class="arrow">↗</span></a>
         ${addr}
         ${svc}
@@ -6347,7 +6348,7 @@ function archCardHTML(a) {
   const graphLink = `<a class="repo" href="graph.html?focus=${encodeURIComponent(a.name)}" title="Show in the graph view">${GRAPH_SVG}graph</a>`;
   return `<div class="card k-${a.kind} arch era-${a.era}" style="--fc:${famColor(a.family, 70)}">
     <div class="head"><div>
-      ${a.ecosystem ? `<div class="ecotag">${ecoLogoHTML(a.ecosystem)}${ESC(a.ecosystem)}</div>` : ""}
+      ${a.ecosystem ? `<div class="ecotag">${ecoLogoHTML(a.ecosystem)}${ESC(ecoPath(a.ecosystem))}</div>` : ""}
       ${title}
     </div></div>
     ${types}
